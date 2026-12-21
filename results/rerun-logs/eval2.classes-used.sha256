@@ -1,0 +1,8 @@
+fe57679caa6cdbef15bda595a01ae5e6c4c1989be51ce74b592036cda2a12b40  ./elki/outlier/distance/CSJ.class
+c3aad4db67331e795b6995ce6a11a1e0de9c7990b5ef53b6e2c969a7ec00da80  ./elki/outlier/distance/McCatch.class
+241a3f12f47509e94a174625625c51668bcdfc70f2cd8383854a07f29ae51e45  ./elki/outlier/distance/McCatch$MicroCluster.class
+e322dde5d5298ede4ca156ab4c173a13684676b1ba08c2faf89b03e8412aabcc  ./elki/outlier/distance/McCatch$OPlot.class
+5d7177f77933ce53b38b5095754723d5c0a25fcf8cd899da99df3b0b2105d7fc  ./elki/outlier/distance/McCatch$Par.class
+b1cbeb93c95d21a12061a51eb4b75e74f23fbfccc06505d357dec550fab0b06c  ./elki/outlier/distance/NCSJ.class
+7742f3efcbbd33b030497d00363a012b835c00bd1b654893a51e0fb1190730c9  ./elki/outlier/distance/RStarTreeIndex2.class
+7778b46fdfb7579e7ed465f9bbea71637c05c5a1bc17d33ed8085bbddbf8e500  ./elki/outlier/distance/RStarTreeIndex2$1.class

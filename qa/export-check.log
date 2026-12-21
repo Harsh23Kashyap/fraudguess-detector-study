@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/fraudguess-case-mgt-40-g20-top1000.json"
+exit 0
+export check PASS: case mgt-40-g20, top 1000, iforest vs mccatch, 30 replicates recomputed
+

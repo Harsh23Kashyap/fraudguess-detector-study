@@ -1,0 +1,608 @@
+{
+ "note": "Extension numbers C2 to C8, C10 to C12 and C14 come from run eval1, reproduced exactly by the clean rerun eval2 (results/rerun.json). C9 is a declared post hoc re-analysis of stored eval1 fields (ruling 1). C18 to C27 come from the AMENDMENT-2 run a2run1, checked by a second implementation and reproduced exactly by the clean rerun a2run2 (results/amendment2-rerun.json, 0 differences). Pointers into results/extension/eval1/analysis.json index cells: 0 = MG-t group 1, 1 = group 5, 2 = group 50, 4 = MG-$ size 40, 7 = primary (MG-t size 40, jitter 0, group 20), 8 = MG-t size 40 jitter 10, 11 = Small-$ size 40 jitter 0. AMENDMENT-2 sweep_cells: 0 to 4 = MG-t batch share 0, 1, 2, 5, 10%; 5, 7, 9, 11 = jitter 1, 2, 5, 10 s at batch 0; 13 to 16 = MG-$ recurring share 0, 5, 10, 20%; 17 to 20 = Small-$ small share 0, 2.5, 5, 10%. Budgets f0.01 = 1% of the cohort, k1000 = top 1000.",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "FraudGuess marks suspicious cards on its heatmaps by hand, and its Sec. 3.3 says the authors plan to use outlier detectors \"like Isolation Forest, Gen2Out, etc.\" for that step; a human still labels the marked groups (Algorithm 1, line 6).",
+   "label": "proposed",
+   "evidence": [
+    "SOURCES.md",
+    "GAP.md"
+   ],
+   "display_values": [
+    "3.3",
+    "2",
+    "1",
+    "6"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On 600 planted MG-t cards over 30 replicates (40 transactions each, 5 s gaps, groups of 20), Isolation Forest left 600 of 600 outside its top 1000 alerts (about 5% of 20,020 cards); McCatch left 44 of 600.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/primary",
+    "results/extension/eval1/analysis.json#/cells/7/iforest_miss1000",
+    "results/extension/eval1/analysis.json#/cells/7/mccatch_miss1000",
+    "results/rerun.json#/primary/rerun",
+    "results/ruling1-reanalysis.json#/cells/8/top1000_fraction"
+   ],
+   "display_values": [
+    "600",
+    "30",
+    "40",
+    "5",
+    "20",
+    "600",
+    "600",
+    "1000",
+    "5",
+    "20,020",
+    "44",
+    "600"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The miss-rate difference, Isolation Forest minus McCatch, is 0.927 (paired cluster bootstrap 95% interval 0.878 to 0.967 with 2,000 resamples; 0.880 to 0.967 with 10,000).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/primary/difference",
+    "results/extension/eval1/analysis.json#/primary/cluster_boot_95",
+    "results/extension/eval1/analysis-boot10k.json#/contrasts/MG-t/cluster_boot_95"
+   ],
+   "display_values": [
+    "0.927",
+    "95",
+    "0.878",
+    "0.967",
+    "2,000",
+    "0.880",
+    "0.967",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Miss rates on the primary cell at top 1000: Isolation Forest 1.000, McCatch 0.073, ECOD 1.000. The region rule, which is handed the paper's three regions, missed 0.000; it checks that the regions are separable and is not a contender.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/cells/7"
+   ],
+   "display_values": [
+    "1000",
+    "1.000",
+    "0.073",
+    "1.000",
+    "0.000"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Adding two diagonal offsets as features (log n minus log distinct gaps, log n minus log distinct amounts) cuts Isolation Forest's top-1000 miss rate on the primary cell from 1.000 to 0.107 (cluster bootstrap 95% 0.065 to 0.156), so the offsets carry the information it lacks; this does not show why it lacks it.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/cells/7/iforest_diag_miss1000"
+   ],
+   "display_values": [
+    "1000",
+    "1.000",
+    "0.107",
+    "95",
+    "0.065",
+    "0.156"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "On MG-$ cards (every amount $0.99) the order reverses at top 1000: Isolation Forest missed 0 of 300 and McCatch 240 of 300, a difference of -0.800 (95% interval -1.0 to -0.6). At a 1% budget on the same replicates the difference is -0.007 (95% -0.213 to 0.233), inconclusive.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/secondary_contrast_MG-$",
+    "results/extension/eval1/analysis.json#/cells/4",
+    "results/amendment2/a2run1/analysis.json#/rescore/mg_dollar/contrast_iforest_minus_mccatch/f0.01"
+   ],
+   "display_values": [
+    "0.99",
+    "1000",
+    "0",
+    "300",
+    "240",
+    "300",
+    "0.800",
+    "95",
+    "1.0",
+    "0.6",
+    "1",
+    "0.007",
+    "95",
+    "0.213",
+    "0.233"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On Small-$ cards both detectors missed 0 of 300 at top 1000: an observed tie, not shown equivalence.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/secondary_contrast_Small-$",
+    "results/extension/eval1/analysis.json#/cells/11"
+   ],
+   "display_values": [
+    "0",
+    "300",
+    "1000"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Isolation Forest missed single MG-t cards 30 of 30, and its top-1000 miss rate was 1.000, 1.000, 1.000 and 0.978 at group sizes 1, 5, 20 and 50; McCatch missed 0 of 30 single cards. Masking of large groups is not needed to produce these misses, and the pattern is consistent with Isolation Forest's axis-parallel cuts, which were not tested directly.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/cells/0",
+    "results/extension/eval1/analysis.json#/cells/1",
+    "results/extension/eval1/analysis.json#/cells/7",
+    "results/extension/eval1/analysis.json#/cells/2"
+   ],
+   "display_values": [
+    "30",
+    "30",
+    "1000",
+    "1.000",
+    "1.000",
+    "1.000",
+    "0.978",
+    "1",
+    "5",
+    "20",
+    "50",
+    "0",
+    "30"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "With up to 10 s of jitter on the 5 s gap (gaps clipped to at least 1 s), McCatch missed 243 of 300 MG-t cards at top 1000 (0.810, cluster 95% 0.760 to 0.857) and Isolation Forest 1.000; paired on the same 15 replicates, jitter raised McCatch's miss rate by 0.755 (95% 0.692 to 0.814).",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/ruling1-reanalysis.json#/cells/9",
+    "results/amendment2/a2run1/analysis.json#/rescore_jitter_paired/mccatch/k1000",
+    "results/extension/eval1/analysis.json#/cells/8/mccatch_miss1000"
+   ],
+   "display_values": [
+    "10",
+    "5",
+    "1",
+    "243",
+    "300",
+    "1000",
+    "0.810",
+    "95",
+    "0.760",
+    "0.857",
+    "1.000",
+    "15",
+    "0.755",
+    "95",
+    "0.692",
+    "0.814"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "At the top-100 budget Isolation Forest missed between 0.963 and 1.000 of the planted cards in each of the 13 planted cells, including the MG-$ and Small-$ cells it catches at top 1000.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/cells"
+   ],
+   "display_values": [
+    "100",
+    "0.963",
+    "1.000",
+    "13",
+    "1000"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "With nothing planted (15 backgrounds, 1,500 top-100 slots), the region rule gave 1,024 of 1,500 slots to honest busy small-amount cards (5% of the background) and McCatch gave 995 of 1,500 to honest recurring-payment cards (10%); Isolation Forest gave 1,351 of 1,500 to ordinary cards, which are 85% of the background, so its false alarms roughly follow the base rate.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/eval1/analysis.json#/null/region_rule/top100_honest_kinds_sum",
+    "results/extension/eval1/analysis.json#/null/mccatch/top100_honest_kinds_sum",
+    "results/extension/eval1/analysis.json#/null/iforest/top100_honest_kinds_sum"
+   ],
+   "display_values": [
+    "15",
+    "1,500",
+    "100",
+    "1,024",
+    "1,500",
+    "5",
+    "995",
+    "1,500",
+    "10",
+    "1,351",
+    "1,500",
+    "85"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "McCatch's 44 misses on the primary cell are concentrated: 20 of 30 replicates miss no card and one misses 10 of its 20.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/extension/eval1/progress.jsonl",
+    "results/extension/eval2/progress.jsonl"
+   ],
+   "display_values": [
+    "44",
+    "20",
+    "30",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The authors' McCatch, built unchanged against ELKI 0.8.0, scored all 222,027 points of the released HTTP file with AUROC 0.95978 (paper: 0.96); one of its 11 nonsingleton microclusters has 29 members, all 29 labelled attacks (paper text: 30).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/run1/summary.json#/auroc_elki",
+    "results/baseline/run1/summary.json#/nonsingleton_microclusters",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "0.8",
+    "0",
+    "222,027",
+    "0.95978",
+    "0.96",
+    "11",
+    "29",
+    "29",
+    "30"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun from a fresh environment and a fresh McCatch build reproduced all 5,580 miss fields and 240 of 240 McCatch score vectors of run eval1 exactly, with 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/counts",
+    "results/rerun.json#/n_differences",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "5,580",
+    "240",
+    "240",
+    "1",
+    "0"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "A second implementation that imports none of the study code passed 40 of 40 checks on the first run and 33 of 33 on the rerun, and rejected 12 of 12 planted corruptions each time.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/rerun-eval2-validation.json#/checks",
+    "results/rerun-eval2-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "40",
+    "40",
+    "33",
+    "33",
+    "12",
+    "12"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Every number here comes from our simulator: 20,000 honest cards over 30 days with a card mix we chose, not the institution's data.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/eval1/plan.json",
+    "AMENDMENT-2.md"
+   ],
+   "display_values": [
+    "20,000",
+    "30"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Gen2Out, the second detector the paper names, was not run: it was outside both sealed designs and did not fit the time box. Its missing licence file is not the reason, since McCatch also has none and was run privately without redistributing its code.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "AMENDMENT-2.md"
+   ],
+   "display_values": [
+    "2"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "In AMENDMENT-2, at a 1% budget (200 of 20,020 cards), McCatch missed 0.202 of 300 planted MG-t cards (95% 0.115 to 0.295) with no honest batch payers and 0.993 (95% 0.984 to 1.000) once batch payers were 1% of the cohort; Isolation Forest missed 1.000 in both.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/1/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/iforest/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/1/rates/iforest/f0.01",
+    "results/amendment2-validation.json#/passed"
+   ],
+   "display_values": [
+    "2",
+    "1",
+    "200",
+    "20,020",
+    "0.202",
+    "300",
+    "95",
+    "0.115",
+    "0.295",
+    "0.993",
+    "95",
+    "0.984",
+    "1.000",
+    "1",
+    "1.000"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "The verdict, Isolation Forest minus McCatch, flips from \"Isolation Forest misses more\" (0.798, 95% 0.705 to 0.885) with no batch payers to a tie at 1%, 2%, 5% and 10%, where both detectors miss nearly every planted card; the flip falls between 0% and 1% at every budget from 0.1% to 5%.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/primary",
+    "results/amendment2/a2run1/analysis.json#/flip_rules/mgt_lookalike_share",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/contrast_iforest_minus_mccatch/f0.01"
+   ],
+   "display_values": [
+    "0.798",
+    "95",
+    "0.705",
+    "0.885",
+    "1",
+    "2",
+    "5",
+    "10",
+    "0",
+    "1",
+    "0.1",
+    "5"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "McCatch gives only 11 to 13 distinct scores per replicate; over every tie-break at the cutoff its top-1000 miss rate on the primary cell lies between 0.053 and 0.138 (mean of 20 draws 0.077), so the registered verdict holds at every tie-break.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/rescore/primary/mccatch_distinct_scores",
+    "results/amendment2/a2run1/analysis.json#/rescore/primary/rates/mccatch/k1000",
+    "results/amendment2/a2run1/analysis.json#/rescore_checks"
+   ],
+   "display_values": [
+    "11",
+    "13",
+    "1000",
+    "0.053",
+    "0.138",
+    "20",
+    "0.077"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "At 1% of the cohort (200 of 20,020 cards) McCatch missed 0.179 of the 600 primary MG-t cards (95% 0.108 to 0.255) and at 0.1% (20 cards) 0.479 (95% 0.342 to 0.616); Isolation Forest missed 1.000 at both.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/rescore/primary/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/rescore/primary/rates/mccatch/f0.001",
+    "results/amendment2/a2run1/analysis.json#/rescore/primary/rates/iforest"
+   ],
+   "display_values": [
+    "1",
+    "200",
+    "20,020",
+    "0.179",
+    "600",
+    "95",
+    "0.108",
+    "0.255",
+    "0.1",
+    "20",
+    "0.479",
+    "95",
+    "0.342",
+    "0.616",
+    "1.000"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "With positive gaps only, McCatch's MG-t miss rate at 1% was 0.202 at 0 s, 0.223 at 1 s, 0.223 at 2 s, 0.990 at 5 s and 0.981 at 10 s of jitter on a 5 s gap (paired 5 s minus 0 s: 0.789, 95% 0.700 to 0.874).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/5/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/7/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/9/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/11/rates/mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/jitter/batch0_j5/mccatch/f0.01"
+   ],
+   "display_values": [
+    "1",
+    "0.202",
+    "0",
+    "0.223",
+    "1",
+    "0.223",
+    "2",
+    "0.990",
+    "5",
+    "0.981",
+    "10",
+    "5",
+    "5",
+    "0",
+    "0.789",
+    "95",
+    "0.700",
+    "0.874"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "On MG-$ cards at 1%, Isolation Forest misses more with no honest recurring cards (difference 0.647, 95% 0.474 to 0.801), McCatch misses more at a 5% share (-0.251, 95% -0.329 to -0.160), and the 10% and 20% shares are inconclusive.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/13/contrast_iforest_minus_mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/14/contrast_iforest_minus_mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/15/contrast_iforest_minus_mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/16/contrast_iforest_minus_mccatch/f0.01",
+    "results/amendment2/a2run1/analysis.json#/flip_rules/mgdollar_recurring_share/f0.01"
+   ],
+   "display_values": [
+    "1",
+    "0.647",
+    "95",
+    "0.474",
+    "0.801",
+    "5",
+    "0.251",
+    "95",
+    "0.329",
+    "0.160",
+    "10",
+    "20"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "Isolation Forest run on each of the six 2D heatmap pairs, the way FraudGuess draws them, missed 0.999 or more of the planted MG-t cards at 1% in every sweep cell, and 0.000 of the MG-$ and Small-$ cards.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/1/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/2/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/3/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/4/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/5/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/6/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/7/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/8/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/9/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/10/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/11/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/12/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/13/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/14/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/15/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/16/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/17/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/18/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/19/rates/iforest_pairs/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/20/rates/iforest_pairs/f0.01"
+   ],
+   "display_values": [
+    "2",
+    "0.999",
+    "1",
+    "0.000"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "At 0.1% of the cohort (20 alerts per replicate), Isolation Forest missed 6,300 of 6,300 planted cards across all 21 sweep cells and all three shapes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/1/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/2/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/3/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/4/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/5/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/6/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/7/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/8/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/9/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/10/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/11/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/12/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/13/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/14/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/15/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/16/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/17/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/18/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/19/rates/iforest/f0.001",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/20/rates/iforest/f0.001"
+   ],
+   "display_values": [
+    "0.1",
+    "20",
+    "6,300",
+    "6,300",
+    "21"
+   ]
+  },
+  {
+   "id": "C26",
+   "text": "The region rule missed 0.000 of MG-t cards at 1% with 0%, 1% and 2% batch payers, 0.348 with 5% and 1.000 with 10%.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/0/rates/region_rule/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/1/rates/region_rule/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/2/rates/region_rule/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/3/rates/region_rule/f0.01",
+    "results/amendment2/a2run1/analysis.json#/sweep_cells/4/rates/region_rule/f0.01"
+   ],
+   "display_values": [
+    "0.000",
+    "1",
+    "0",
+    "1",
+    "2",
+    "0.348",
+    "5",
+    "1.000",
+    "10"
+   ]
+  },
+  {
+   "id": "C27",
+   "text": "AMENDMENT-2 ran all 405 of 405 replicates with 0 McCatch errors; its second implementation passed 27 of 27 checks and rejected 16 of 16 planted corruptions. A clean rerun in a fresh environment matched every compared field, including 405 of 405 McCatch score vectors, with 0 differences, and the second implementation passed 26 of 26 checks on it.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/amendment2-run.json",
+    "results/amendment2-validation.json#/checks",
+    "results/amendment2-validation.json#/corruption_tests",
+    "results/amendment2-rerun.json#/matched",
+    "results/amendment2-rerun.json#/counts",
+    "results/amendment2-rerun-validation.json#/checks"
+   ],
+   "display_values": [
+    "2",
+    "405",
+    "405",
+    "0",
+    "27",
+    "27",
+    "16",
+    "16",
+    "405",
+    "405",
+    "0",
+    "26",
+    "26"
+   ]
+  }
+ ]
+}

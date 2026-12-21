@@ -1,0 +1,35 @@
+{
+ "MG-t": {
+  "replicates": 30,
+  "planted_cards": 600,
+  "difference": 0.9266666666666666,
+  "cluster_boot_95": [
+   0.88,
+   0.9667083333333327
+  ],
+  "replicate_seed_pairs_differing": 150,
+  "verdict": "iforest misses more (interval above the margin)"
+ },
+ "MG-$": {
+  "replicates": 15,
+  "planted_cards": 300,
+  "difference": -0.8,
+  "cluster_boot_95": [
+   -1.0,
+   -0.6
+  ],
+  "replicate_seed_pairs_differing": 60,
+  "verdict": "iforest misses fewer (interval below minus the margin)"
+ },
+ "Small-$": {
+  "replicates": 15,
+  "planted_cards": 300,
+  "difference": 0.0,
+  "cluster_boot_95": [
+   0.0,
+   0.0
+  ],
+  "replicate_seed_pairs_differing": 0,
+  "verdict": "tie (interval inside the margin)"
+ }
+}

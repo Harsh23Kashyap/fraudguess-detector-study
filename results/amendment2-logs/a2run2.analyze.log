@@ -1,0 +1,23 @@
+{
+ "definition": "MG-t size 40, group 20, jitter 0: verdict of iforest minus mccatch miss rate at the 1% budget along the honest MG-t look-alike share; flip point = first adjacent pair of shares where the verdict changes",
+ "levels": [
+  0.0,
+  0.01,
+  0.02,
+  0.05,
+  0.1
+ ],
+ "verdicts": [
+  "iforest misses more",
+  "tie",
+  "tie",
+  "tie",
+  "tie"
+ ],
+ "flip_between": [
+  0.0,
+  0.01
+ ],
+ "from": "iforest misses more",
+ "to": "tie"
+}

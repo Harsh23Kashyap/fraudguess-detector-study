@@ -1,0 +1,16 @@
+{
+ "label": "amendment-2",
+ "sealed_at": "2026-12-15T06:44:40+0530",
+ "files": {
+  "AMENDMENT-2.md": "5b2b4b74eb60814f53949363fe77d9e13022f207c28faa2493fc05cff62f133c",
+  "environment/jars.lock.txt": "6b5155bf882c63ab638ba4fedbc02271687dd24ea81bd4305bd6b9d64e41847c",
+  "environment/pyproject.toml": "99fd4890bf999f898a92321b2e12f5d73cce1f9564e7c150b55da7c77d87af35",
+  "environment/uv.lock": "fcc5fa161b6a17fef4f22a5f409022e428393a42268570ecf4b8af3e4366d44e",
+  "scripts/analyze_amendment2.py": "e6099e81e645910837d07575946cd7f3ebf01d16226a556ff9eb73cbcc21b08a",
+  "scripts/run_amendment2.py": "4483a9a5db8252304dc68f6fbff1030881cbb70901b9da848dadf91ad30c7e8d",
+  "scripts/run_extension.py": "fab01e36049a298d6298a2a546fa5da0fa16dd0844accb1a71249926335893d7",
+  "src/fgsim.py": "e2c2519d6251c3a25f73ecc82d1633aca8ee5293878be4af2d09ce9e373b0d98",
+  "src/fgsim_a2.py": "baf186d1ee8f2659a8b0666662cbfc58b13dd817639f2eda215658fbda3f3430",
+  "tests/test_a2.py": "04ad34b1fe4663ae0afcd12f3a2259b0200271827bf6e529c22dd1c93240158d"
+ }
+}

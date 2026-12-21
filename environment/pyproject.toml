@@ -1,0 +1,15 @@
+[project]
+name = "fraudguess-marking-study"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy==2.2.6",
+  "pandas==2.2.3",
+  "scipy==1.15.3",
+  "scikit-learn==1.6.1",
+  "pyod==2.0.5",
+  "pytest==8.3.5",
+]
+
+[tool.uv]
+package = false

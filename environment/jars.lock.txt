@@ -1,0 +1,35 @@
+# Java jars for McCatch, all from https://repo1.maven.org/maven2 (sha1 checked against Maven Central .sha1 files on 2026-12-09)
+# sha256  file  maven-path
+de2e1dcdcf3ef917a8ce858661a06726a9a944f28e33ad7f9e08bea44dc3c230  commons-lang3-3.9.jar  org/apache/commons/commons-lang3/3.9/commons-lang3-3.9.jar
+1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308  commons-math3-3.6.1.jar  org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar
+4ef54bd781398879a7de147e0eb3a82bfb012798b782296462f3d168d3ac07eb  elki-0.8.0.jar  io/github/elki-project/elki/0.8.0/elki-0.8.0.jar
+9545ad49c85659921e39f0e32fc0169379373bdffb03926a0685b0ed1c436f2e  elki-classification-0.8.0.jar  io/github/elki-project/elki-classification/0.8.0/elki-classification-0.8.0.jar
+cc33965375bc4ed1b5ab92c30c5bacbd412bf9b6a957512c522adcfed703a8a4  elki-clustering-0.8.0.jar  io/github/elki-project/elki-clustering/0.8.0/elki-clustering-0.8.0.jar
+a4fc098a046c8f114b248700cd5da5cee79ab61ccd245405f212b9717662b9d9  elki-core-0.8.0.jar  io/github/elki-project/elki-core/0.8.0/elki-core-0.8.0.jar
+8b7959de9a9ff754f3a4a5d175daf5dd0e2d28a99337ed5455c32c109bb4b9c3  elki-core-api-0.8.0.jar  io/github/elki-project/elki-core-api/0.8.0/elki-core-api-0.8.0.jar
+64a2d40af959ecc30d57fbc9ea82a5dc52805786778d5c3f7b442abb190ff67e  elki-core-data-0.8.0.jar  io/github/elki-project/elki-core-data/0.8.0/elki-core-data-0.8.0.jar
+af4b8635fcf9dfe91a992f77aaa2787992b68f143506e47a0b234a30776fbdf8  elki-core-dbids-0.8.0.jar  io/github/elki-project/elki-core-dbids/0.8.0/elki-core-dbids-0.8.0.jar
+78727b48a8342784006f296ccff0c283bb06b33df40f1b73fb22012cbbcb9620  elki-core-dbids-int-0.8.0.jar  io/github/elki-project/elki-core-dbids-int/0.8.0/elki-core-dbids-int-0.8.0.jar
+a04cc01b4bcc3a4b1caf969fd49bd7e810818353c5857f62f600bd3d7a0cc17a  elki-core-distance-0.8.0.jar  io/github/elki-project/elki-core-distance/0.8.0/elki-core-distance-0.8.0.jar
+f3b3eb2f51d21ffeb6d494ee0572647d8077ad8f58448d2a130453d90a6194e6  elki-core-math-0.8.0.jar  io/github/elki-project/elki-core-math/0.8.0/elki-core-math-0.8.0.jar
+4b5c13e38ec4a8fe791a7ea415557b3a950332550255424bc8bbe11dcdadfe82  elki-core-parallel-0.8.0.jar  io/github/elki-project/elki-core-parallel/0.8.0/elki-core-parallel-0.8.0.jar
+b8cb6e9630cf066c609fb35c0f10c888cf104bba13c74d897cbd32b7dfc5c96c  elki-core-util-0.8.0.jar  io/github/elki-project/elki-core-util/0.8.0/elki-core-util-0.8.0.jar
+b21da0323a6b07f6618b57288a409f38fcaeefe0db43690f3e3f894305814743  elki-data-generator-0.8.0.jar  io/github/elki-project/elki-data-generator/0.8.0/elki-data-generator-0.8.0.jar
+dafa8e46a947e0ed30fc22d4c37944fecd7b0e8616fb31295ac5acc0529fdd19  elki-database-0.8.0.jar  io/github/elki-project/elki-database/0.8.0/elki-database-0.8.0.jar
+4c5a80eed0fdbdff1c155fa3f4df47f9d168220b0999c1fa8f4b1e989b2e030f  elki-geo-0.8.0.jar  io/github/elki-project/elki-geo/0.8.0/elki-geo-0.8.0.jar
+6cb11cfec7357b32d454284af0552c46fa0d948bfdf6eeec7dcb7e77731503f4  elki-index-0.8.0.jar  io/github/elki-project/elki-index/0.8.0/elki-index-0.8.0.jar
+f1be47bf16338271f1fc5f15abba903823aefbd168b43a09d5b3a2e88f4aea28  elki-index-lsh-0.8.0.jar  io/github/elki-project/elki-index-lsh/0.8.0/elki-index-lsh-0.8.0.jar
+1c9c78b693936f7618589cb50b0229abd685b0a01274f843846d5cb80c4c3bab  elki-index-mtree-0.8.0.jar  io/github/elki-project/elki-index-mtree/0.8.0/elki-index-mtree-0.8.0.jar
+8d3d10306cfcc0ab913cbf60cd4ec9bfc2994614060fb335b5fe129d8077742a  elki-index-preprocessed-0.8.0.jar  io/github/elki-project/elki-index-preprocessed/0.8.0/elki-index-preprocessed-0.8.0.jar
+4fd88261e508e30871673f72acb15f4834e0a5644c292d5a2e91d692a7896f53  elki-index-rtree-0.8.0.jar  io/github/elki-project/elki-index-rtree/0.8.0/elki-index-rtree-0.8.0.jar
+82053b415f3f443ce47620f6bfc2a630760d3922e34a1c54c647379be20f9b32  elki-index-various-0.8.0.jar  io/github/elki-project/elki-index-various/0.8.0/elki-index-various-0.8.0.jar
+58f7bd85396d62ba4fd5afef66d9fbb8bbe36cced4b2111673e80a4fb0e22d12  elki-input-0.8.0.jar  io/github/elki-project/elki-input/0.8.0/elki-input-0.8.0.jar
+dc964f019f1bf438cf46f9e7c9761bf3ec179472613ff5f402e90546436c9adb  elki-itemsets-0.8.0.jar  io/github/elki-project/elki-itemsets/0.8.0/elki-itemsets-0.8.0.jar
+78c7827ece079f562400ca373434b395b9cb7e45da26ebc1d0cb7923ea77c050  elki-logging-0.8.0.jar  io/github/elki-project/elki-logging/0.8.0/elki-logging-0.8.0.jar
+aca3ff42080e427e59c5e2eda657e32ed0cba8acbc67e0ee8e24007268d12e8d  elki-outlier-0.8.0.jar  io/github/elki-project/elki-outlier/0.8.0/elki-outlier-0.8.0.jar
+5ae39d40ceb1bf429d0bfade9d914a9aed2d3b1860cc7787c86b2a1948ae8184  elki-persistent-0.8.0.jar  io/github/elki-project/elki-persistent/0.8.0/elki-persistent-0.8.0.jar
+8db0980c6c2b9b14798dcd94082e61a4b626cc1fd66bd4eea1450db97cb90332  elki-precomputed-0.8.0.jar  io/github/elki-project/elki-precomputed/0.8.0/elki-precomputed-0.8.0.jar
+546db306200c2de3fff53d42cab4d4b71fb6f99d30a5c37c2c09d319fe04c191  elki-timeseries-0.8.0.jar  io/github/elki-project/elki-timeseries/0.8.0/elki-timeseries-0.8.0.jar
+3bd6cd607243aa3ac724cd275f3884d5e21438dfd8dca9a351e22062e17e6819  fastutil-8.5.4.jar  it/unimi/dsi/fastutil/8.5.4/fastutil-8.5.4.jar
+8185e0fe3c5475c55481f9486fc030501679eccd36bb12919369571a27c13fca  fastutil-core-8.5.4.jar  it/unimi/dsi/fastutil-core/8.5.4/fastutil-core-8.5.4.jar
+f5550bba9c6e14731c4542024180b4c430b26f8f2fb70cadf709a4de6f076991  jafama-2.3.2.jar  net/jafama/jafama/2.3.2/jafama-2.3.2.jar

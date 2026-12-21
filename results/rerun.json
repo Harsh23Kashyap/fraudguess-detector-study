@@ -1,0 +1,76 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv environment/.venv-rerun built by uv sync --frozen with UV_NO_CACHE=1 and --no-cache; PYTHONDONTWRITEBYTECODE=1 and an empty PYTHONPYCACHEPREFIX; McCatch recompiled with javac into private/build/rerun-eval2/classes and compared byte for byte with the classes the sealed runner loads (mccatch classes: fresh build identical to the classes the runner loads); versions 3.12.13 2.2.6 1.6.1 2.0.5",
+ "original_run": "results/extension/eval1",
+ "rerun_dir": "results/extension/eval2",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /bin/bash <pkg>/scripts/rerun_clean.sh eval2",
+  "<pkg>/environment/.venv/bin/python <pkg>/validate/compare_rerun.py eval1 eval2"
+ ],
+ "compared": [
+  "plan.json except started",
+  "progress.jsonl every field of every replicate (keyed by replicate id)",
+  "receipts status, error, n_points, jars, scores_sha256 (McCatch per-point scores)",
+  "analysis.json every field",
+  "analysis-boot10k.json every field"
+ ],
+ "excluded_fields": [
+  "plan.started",
+  "progress.seconds_fast",
+  "progress.seconds_mccatch",
+  "receipts.seconds",
+  "analysis.run",
+  "analysis-boot10k.run"
+ ],
+ "tolerances": {
+  "miss counts, compositions, ranks, score hashes, strings": "exact",
+  "every other number (rates, Wilson and bootstrap intervals)": 1e-09
+ },
+ "counts": {
+  "replicates": [
+   240,
+   240
+  ],
+  "receipts": [
+   240,
+   240
+  ],
+  "miss_fields_compared": 5580,
+  "mccatch_score_vectors_identical": 240
+ },
+ "primary": {
+  "original": {
+   "definition": "iforest minus mccatch miss rate at top 1000, MG-t, size 40, jitter 0, group 20",
+   "replicates": 30,
+   "planted_cards": 600,
+   "iforest_rate": 1.0,
+   "mccatch_rate": 0.07333333333333333,
+   "difference": 0.9266666666666666,
+   "cluster_boot_95": [
+    0.8783333333333333,
+    0.9666666666666667
+   ],
+   "margin": 0.1,
+   "replicate_seed_pairs_differing": 150,
+   "verdict": "iforest misses more (interval above the margin)"
+  },
+  "rerun": {
+   "definition": "iforest minus mccatch miss rate at top 1000, MG-t, size 40, jitter 0, group 20",
+   "replicates": 30,
+   "planted_cards": 600,
+   "iforest_rate": 1.0,
+   "mccatch_rate": 0.07333333333333333,
+   "difference": 0.9266666666666666,
+   "cluster_boot_95": [
+    0.8783333333333333,
+    0.9666666666666667
+   ],
+   "margin": 0.1,
+   "replicate_seed_pairs_differing": 150,
+   "verdict": "iforest misses more (interval above the margin)"
+  }
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

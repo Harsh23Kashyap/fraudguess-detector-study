@@ -1,0 +1,3 @@
+checks 27 of 27 passed; corruptions rejected 16 of 16; passed=True
+primary {"levels": [0.0, 0.01, 0.02, 0.05, 0.1], "verdicts": ["iforest misses more", "tie", "tie", "tie", "tie"], "flip_between": [0.0, 0.01], "from": "iforest misses more", "to": "tie", "difference_by_share": [0.7983333333333333, 0.0075, 0.004666666666666591, 0.007000000000000076, 0.004333333333333371], "mccatch_rate_by_share": [0.20166666666666666, 0.9925, 0.9953333333333334, 0.9929999999999999, 0.9956666666666666], "iforest_rate_by_share": [1.0, 1.0, 1.0, 1.0, 1.0]}
+environment/.venv/bin/python validate/validate_amendment2.py a2run1   27.65s user 0.63s system 89% cpu 31.557 total

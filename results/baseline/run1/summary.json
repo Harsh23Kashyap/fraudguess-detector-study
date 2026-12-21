@@ -1,0 +1,83 @@
+{
+ "run": "run1",
+ "n_points": 222027,
+ "n_labelled_1": 75,
+ "scores_missing": 0,
+ "auroc_elki": 0.9597819348327566,
+ "auroc_sklearn_ties_averaged": 0.9597819348327565,
+ "n_distinct_scores": 15,
+ "n_microclusters_total": 845,
+ "nonsingleton_microclusters": [
+  {
+   "cluster": 11,
+   "size": 2,
+   "labelled_1": 2,
+   "score": 57.95010179843
+  },
+  {
+   "cluster": 9,
+   "size": 2,
+   "labelled_1": 0,
+   "score": 52.003014187296
+  },
+  {
+   "cluster": 1,
+   "size": 2,
+   "labelled_1": 0,
+   "score": 49.422839750957
+  },
+  {
+   "cluster": 3,
+   "size": 3,
+   "labelled_1": 3,
+   "score": 45.58784718752
+  },
+  {
+   "cluster": 5,
+   "size": 4,
+   "labelled_1": 4,
+   "score": 45.374056549461
+  },
+  {
+   "cluster": 7,
+   "size": 3,
+   "labelled_1": 3,
+   "score": 44.807851750087
+  },
+  {
+   "cluster": 8,
+   "size": 5,
+   "labelled_1": 0,
+   "score": 43.025104106208
+  },
+  {
+   "cluster": 6,
+   "size": 4,
+   "labelled_1": 0,
+   "score": 30.666340008233
+  },
+  {
+   "cluster": 4,
+   "size": 4,
+   "labelled_1": 0,
+   "score": 29.752987506756
+  },
+  {
+   "cluster": 2,
+   "size": 29,
+   "labelled_1": 29,
+   "score": 20.940523547065
+  },
+  {
+   "cluster": 0,
+   "size": 199,
+   "labelled_1": 3,
+   "score": 9.1447856174
+  }
+ ],
+ "points_flagged_in_any_microcluster": 1091,
+ "labelled_1_flagged": 72,
+ "mccatch_runtime_ms": 139942,
+ "wall_seconds": 162.769,
+ "data_sha256": "37a3fd54a4796b8e30c1096a0767159d96f6511c4571f1a6d5bce237a515f0e7"
+}

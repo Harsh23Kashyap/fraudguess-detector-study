@@ -1,0 +1,22 @@
+{"pairs": [
+ {"name": "light body text", "fg": "#17130f", "bg": "#fcfaf8", "kind": "text"},
+ {"name": "light muted text", "fg": "#605a53", "bg": "#fcfaf8", "kind": "text"},
+ {"name": "light muted on surface", "fg": "#605a53", "bg": "#f6f3f0", "kind": "text"},
+ {"name": "light link and action", "fg": "#6e5c57", "bg": "#fcfaf8", "kind": "text"},
+ {"name": "light primary button label", "fg": "#fcfaf8", "bg": "#6e5c57", "kind": "text"},
+ {"name": "ink on ash rose (planned step)", "fg": "#17130f", "bg": "#baa6a1", "kind": "text"},
+ {"name": "light selected case text", "fg": "#605a53", "bg": "#f0ecea", "kind": "text"},
+ {"name": "light focus ring", "fg": "#6e5c57", "bg": "#fcfaf8", "kind": "ui"},
+ {"name": "light missed square vs open square", "fg": "#17130f", "bg": "#e4dad7", "kind": "ui"},
+ {"name": "light select border", "fg": "#7e7870", "bg": "#fcfaf8", "kind": "ui"},
+ {"name": "dark body text", "fg": "#fcfaf8", "bg": "#17130f", "kind": "text"},
+ {"name": "dark muted text", "fg": "#aaa39d", "bg": "#17130f", "kind": "text"},
+ {"name": "dark muted on surface", "fg": "#aaa39d", "bg": "#24201b", "kind": "text"},
+ {"name": "dark link and action", "fg": "#baa6a1", "bg": "#17130f", "kind": "text"},
+ {"name": "dark primary button label", "fg": "#17130f", "bg": "#baa6a1", "kind": "text"},
+ {"name": "dark selected case text", "fg": "#aaa39d", "bg": "#332e29", "kind": "text"},
+ {"name": "dark band text", "fg": "#fcfaf8", "bg": "#2c2523", "kind": "text"},
+ {"name": "dark focus ring", "fg": "#baa6a1", "bg": "#17130f", "kind": "ui"},
+ {"name": "dark missed square vs open square", "fg": "#fcfaf8", "bg": "#463a37", "kind": "ui"},
+ {"name": "dark select border", "fg": "#7e7870", "bg": "#17130f", "kind": "ui"}
+]}

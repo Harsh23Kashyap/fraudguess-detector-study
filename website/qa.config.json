@@ -1,0 +1,145 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "loadingSelector": "[aria-busy='true']",
+ "storageKeys": [
+  "fraudguess-bench-prefs"
+ ],
+ "steps": [
+  {
+   "name": "switch the flip chart to the 5% budget",
+   "actions": [
+    {
+     "click": "input[name=flip-budget][value='f0.05']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#flip-readout",
+      "Chosen budget 5% \\(1,001 of 20,020 cards\\)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose the MG-$ cell",
+   "actions": [
+    {
+     "click": "input[name=case][value=mgd-40-g20]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "240 of 300 missed"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "switch to the top-100 budget",
+   "actions": [
+    {
+     "click": "input[name=budget][value='100']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "top-100 budget"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "same detector twice disables export",
+   "actions": [
+    {
+     "select": [
+      "#det-b",
+      "iforest"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "Pick two different detectors"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare ECOD with the region rule",
+   "actions": [
+    {
+     "select": [
+      "#det-a",
+      "ecod"
+     ]
+    },
+    {
+     "select": [
+      "#det-b",
+      "region_rule"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#result",
+      "ECOD"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "close and reopen a limits disclosure",
+   "actions": [
+    {
+     "click": "#limits details:first-of-type summary"
+    },
+    {
+     "click": "#limits details:first-of-type summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#limits details[open] p"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "minTabStops": 8
+}

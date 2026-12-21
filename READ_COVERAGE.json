@@ -1,0 +1,69 @@
+{
+  "paper": {
+    "title": "FRAUDGUESS: Spotting and Explaining New Types of Fraud in Million-Scale Financial Data",
+    "version": "arXiv 2509.15493v2 (4 Oct 2025)",
+    "url": "https://arxiv.org/abs/2509.15493",
+    "pdf_sha256": "3ea8bb70943bd15cc1c29d0ea39ba1b56442c61da869a1f96dec750ed7f36745"
+  },
+  "depth": "full",
+  "pages_total": 8,
+  "pages_read": 8,
+  "sections_read": ["Abstract", "1 Introduction", "2 Background and Related Work", "3 Proposed Method (3.1 to 3.5)", "4 Experiments - Discoveries (4.1 to 4.3)", "5 Conclusions", "References", "A Additional Experiments"],
+  "figures_total": 5,
+  "figures_inspected": [
+    "Fig. 1a heatmap, # distinct amounts vs # txns, Double Machine-gun cards circled (viewed as image FIG/dmg_others.png and on page 2)",
+    "Fig. 1b dashboard of card '93522' (viewed at full resolution, FIG/dmg_example.png)",
+    "Fig. 2a three detection heatmaps MG-t, MG-$, Small-$ (viewed at full resolution, FIG/detect-plots.png)",
+    "Fig. 2b Venn diagram of the three behaviours (page 4)",
+    "Fig. 3 runtime vs number of txns (page 5)",
+    "Fig. 4a and 4b Penny Hunter heatmap and dashboard of card '6269035' (FIG/ph_example.png at full resolution)",
+    "Fig. 5a and 5b Bursty Poster heatmap and dashboard of card '5653936' (FIG/bp_example.png at full resolution)",
+    "Table 1 property matrix (page 2)",
+    "Table 2 Isolation Forest with 5 features vs supervised classifiers (page 8)",
+    "Algorithm 1 (page 3)"
+  ],
+  "code": {
+    "repo": "https://github.com/BraulioSanchez/McCatch",
+    "commit": "cdc4207cd02cfa0b968f7b4200a5990b4cbb38ce",
+    "license": "none: no LICENSE, LICENSE.md, LICENSE.txt or COPYING at this commit (checked 2026-12-09); private use only",
+    "component": "vector-data McCatch (Java, ELKI) and the HTTP experiment scripts; FraudGuess itself has no released code",
+    "files_read": [
+      {"path": "code/vectorial/mccatch/src/main/java/elki/outlier/distance/McCatch.java", "lines": 667},
+      {"path": "code/vectorial/mccatch/src/main/java/elki/outlier/distance/NCSJ.java", "lines": 301},
+      {"path": "code/vectorial/mccatch/pom.xml", "lines": 121},
+      {"path": "code/build.sh", "lines": 14},
+      {"path": "code/vectorial/mccatch_q1.sh", "lines": 62},
+      {"path": "code/vectorial/mccatch_q4.sh", "lines": 16},
+      {"path": "experiments/q1_accurate/run.py", "lines": 97},
+      {"path": "experiments/q4_practical/run.py", "lines": 192},
+      {"path": "experiments/datasets_list.py", "lines": 73},
+      {"path": "README.md", "lines": 142}
+    ]
+  },
+  "secondary_paper": {
+    "title": "McCatch: Scalable Microcluster Detection in Dimensional and Nondimensional Datasets",
+    "version": "arXiv 2403.08027v1; ICDE 2024 pp. 1407-1420",
+    "url": "https://arxiv.org/abs/2403.08027",
+    "pdf_sha256": "c6ea8ea35345a9861092f119b7ff1171f1e1eca1f22467bec0144f495b8de19f",
+    "pages_total": 14,
+    "sections_read": ["Abstract", "Problem 1", "Axioms (Sec. III)", "Algorithms 1 to 4", "Sec. V Experiments: setup, Tables II, IV, VI, Q1 to Q5 text including V-D HTTP"],
+    "not_read_yet": ["Sec. I Introduction", "Sec. II related work", "Sec. IV definitions prose (first and middle plateau, cutoff, score), to read before the baseline stage", "Sec. VI conclusion"]
+  },
+  "excluded": [
+    {"path": "code/vectorial/mccatch/src/main/java/elki/outlier/distance/CSJ.java", "reason": "336-line similarity join used only to link outliers into microclusters; read before the baseline stage if the Java build is used"},
+    {"path": "code/vectorial/mccatch/src/main/java/elki/outlier/distance/RStarTreeIndex2.java", "reason": "178-line R*-tree wrapper over ELKI; index plumbing, no scoring logic"},
+    {"path": "code/metric/", "reason": "C++ Slim-tree version for nondimensional data (names, fingerprints, skeletons); not used for vector features"},
+    {"path": "competitors/", "reason": "108 files of ELKI and third-party competitor wrappers; detectors here come from pip packages or a reimplementation"},
+    {"path": "datasets/ other than benchmark/http_preprocessed.csv", "reason": "not part of the reproduction target"},
+    {"path": "experiments/q2_principled, q3_scalable, q5_hands_off", "reason": "axiom, runtime and sensitivity studies; runtime is a wall-clock study and is out of scope"}
+  ],
+  "open_questions": [
+    "FraudGuess does not state the time resolution at which inter-arrival times count as distinct. The dashboard of card '93522' (Fig. 1b) lists 13 visible inter-arrival times (809, 453, 105, 45, 101, 1423, 799, 180, 200, 92, 132, 150, 141 seconds), all distinct at one-second resolution, yet the card is called machine-gun in time ('every ~3 min').",
+    "Main text uses k = 4 features (Sec. 3.2 and 3.3); the intro says 3 to 5 features; Appendix A Table 2 uses Isolation Forest with 5 features and does not list the fifth.",
+    "Sec. 3.1 says the institution uses O(100) features per transaction; Appendix A says F of about 400.",
+    "No thresholds are given for the MG-t, MG-$ and Small-$ regions; the analyst draws ellipses by eye.",
+    "McCatch pom.xml depends on dbs:elki:0.7.6, which is not on Maven Central, while the Java sources import the ELKI 0.8 package layout (elki.*). Which ELKI build produced the paper's numbers?",
+    "experiments/q4_practical/run.py highlights the microcluster with len(df) == 29, while the paper reports a 30-point microcluster of DoS back attacks.",
+    "McCatch per-point scores are integer code lengths of 1 + g_i / r_1, so many points tie; how ELKI's AUROC evaluator broke ties for the 0.96 is not stated."
+  ]
+}

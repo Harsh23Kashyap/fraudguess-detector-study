@@ -1,0 +1,39 @@
+# Settings:
+# elki.workflow.InputStep
+# -db StaticArrayDatabase
+# 
+# elki.database.StaticArrayDatabase
+# -dbc FileBasedDatabaseConnection
+# 
+# elki.datasource.FileBasedDatabaseConnection
+# -dbc.in ./private/third_party/mccatch-raw/datasets/vectorial/benchmark/http_preprocessed.csv
+# -dbc.parser NumberVectorLabelParser
+# 
+# elki.datasource.parser.CSVReaderFormat
+# -parser.colsep \s*[,;\s]\s*
+# -parser.quote "'
+# -string.comment ^\s*(#|//|;).*$
+# 
+# elki.datasource.parser.NumberVectorLabelParser
+# -parser.labelIndices 3
+# -parser.vector-type DoubleVector
+# 
+# elki.datasource.FileBasedDatabaseConnection
+# -dbc.filter [unset]
+# 
+# elki.database.StaticArrayDatabase
+# -db.index [unset]
+# 
+# elki.workflow.AlgorithmStep
+# -time true
+# -algorithm outlier.distance.McCatch
+# 
+# elki.outlier.distance.McCatch
+# -mccatch.a 15
+# -mccatch.b 0.1
+# -mccatch.c 0.1
+# -algorithm.distancefunction minkowski.EuclideanDistance
+# -mccatch.output 0
+# 
+# elki.workflow.EvaluationStep
+# -evaluator AutomaticEvaluation

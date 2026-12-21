@@ -1,0 +1,52 @@
+{
+ "label": "clean rerun",
+ "amendment": "AMENDMENT-2.md",
+ "first_run": "results/amendment2/a2run1",
+ "rerun": "results/amendment2/a2run2",
+ "environment": "fresh uv venv at private/build/venv-a2run2 (outside environment/, removed after the run), UV_NO_CACHE=1, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX in a new temp dir; McCatch recompiled from source into private/build/rerun-a2run2/classes and byte-compared with the classes the runner loads",
+ "commands": [
+  "cd ../../toolkit && PRT_HEAVY_GB=8 python3 -m prt heavy -- /bin/bash <pkg>/scripts/rerun_clean_a2.sh a2run2",
+  "python3 validate/compare_rerun_a2.py a2run1 a2run2 <out>",
+  "python3 validate/validate_amendment2.py a2run2 <validation out>"
+ ],
+ "compared": [
+  "progress.jsonl: every field of every replicate except timings",
+  "scores/*.npz: McCatch score vector and planted indices, array-equal",
+  "receipts/*.json.gz: every field except seconds",
+  "analysis.json: every field except run",
+  "plan.json: every field except started"
+ ],
+ "excluded_fields": [
+  "seconds_fast",
+  "seconds_mccatch",
+  "receipt seconds",
+  "analysis.run",
+  "plan.started"
+ ],
+ "tolerances": {
+  "all compared fields": "exact (AMENDMENT-2 Rerun tolerance)"
+ },
+ "counts": {
+  "replicates_first": 405,
+  "replicates_rerun": 405,
+  "progress_fields_compared": 458700,
+  "score_vectors": 405,
+  "score_vectors_identical": 405,
+  "receipts": 405,
+  "receipts_identical": 405,
+  "rerun_attempt_receipts": 0,
+  "analysis_fields_compared": 10865,
+  "plan_fields_compared": 165
+ },
+ "inputs": {
+  "results/amendment2/a2run1/progress.jsonl": "785d726c73132d71a319e03cb1ed3fff253812c036887c115fadfaaab9b759f1",
+  "results/amendment2/a2run1/analysis.json": "8ce51e83574658e729950fdf49cfac87a476d244630e323cbb2cbd48c430428b",
+  "results/amendment2/a2run1/plan.json": "cdd453b4b179ee01771e13ca8f03e4fd7fb542c78a5296262d168d486b24f91e",
+  "results/amendment2/a2run2/progress.jsonl": "466427f3d1dc6a36c55ca3645e4f98e0c789819c7816e52dc36e00c875268472",
+  "results/amendment2/a2run2/analysis.json": "89f0ed649fbd55a3e2f4dbf283e28677fa43485902ea543aaa930d18acb5b3bf",
+  "results/amendment2/a2run2/plan.json": "7d87d21c7773fd8117fc62e8405017d5b11a3624e7772cb338de07295cd2c7b8"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0
+}

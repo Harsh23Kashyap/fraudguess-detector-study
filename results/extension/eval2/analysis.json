@@ -1,0 +1,2029 @@
+{
+ "run": "eval2",
+ "n_replicates": 240,
+ "cells": [
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 1,
+   "jitter": 0,
+   "replicates": 30,
+   "planted_cards": 30,
+   "iforest_miss100": {
+    "misses": 30.0,
+    "rate": 1.0,
+    "wilson": [
+     0.886486605238548,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 30.0,
+    "rate": 1.0,
+    "wilson": [
+     0.886486605238548,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 30.0,
+    "rate": 1.0,
+    "wilson": [
+     0.886486605238548,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 18.200000000000006,
+    "rate": 0.6066666666666669,
+    "wilson": [
+     0.42320360121215705,
+     0.7540937198355525
+    ],
+    "cluster_boot": [
+     0.5266666666666667,
+     0.6800000000000002
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 30.0,
+    "rate": 1.0,
+    "wilson": [
+     0.886486605238548,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 30.0,
+    "rate": 1.0,
+    "wilson": [
+     0.886486605238548,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.11351339476145204
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 5,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 75,
+   "iforest_miss100": {
+    "misses": 75.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9512761567859912,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 75.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9512761567859912,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 75.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9512761567859912,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 32.99999999999999,
+    "rate": 0.4399999999999999,
+    "wilson": [
+     0.3333145741333237,
+     0.5525322870523575
+    ],
+    "cluster_boot": [
+     0.35733333333333334,
+     0.5226666666666667
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 75.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9512761567859912,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 75.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9512761567859912,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     3.469446951953614e-18,
+     0.04872384321400895
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     3.469446951953614e-18,
+     0.04872384321400895
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     3.469446951953614e-18,
+     0.04872384321400895
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     3.469446951953614e-18,
+     0.04872384321400895
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 8.0,
+    "rate": 0.10666666666666667,
+    "wilson": [
+     0.05504912733929637,
+     0.1966136293223907
+    ],
+    "cluster_boot": [
+     0.0,
+     0.26666666666666666
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 3.0,
+    "rate": 0.04,
+    "wilson": [
+     0.013696064153575563,
+     0.11112987160331268
+    ],
+    "cluster_boot": [
+     0.0,
+     0.12
+    ]
+   }
+  },
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 50,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 750,
+   "iforest_miss100": {
+    "misses": 750.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9949041554612866,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 733.8,
+    "rate": 0.9783999999999999,
+    "wilson": [
+     0.9656283083950882,
+     0.9868266030998504
+    ],
+    "cluster_boot": [
+     0.9559933333333333,
+     0.9965333333333333
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 748.6,
+    "rate": 0.9981333333333333,
+    "wilson": [
+     0.9924864825707354,
+     0.9997645951426548
+    ],
+    "cluster_boot": [
+     0.9944,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.6,
+    "rate": 0.0007999999999999999,
+    "wilson": [
+     0.00023540485734534428,
+     0.007513517429264829
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0024
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 750.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9949041554612866,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 750.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9949041554612866,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 252.0,
+    "rate": 0.336,
+    "wilson": [
+     0.3031073665525619,
+     0.37056407045613626
+    ],
+    "cluster_boot": [
+     0.332,
+     0.34
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.0050958445387134085
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 249.0,
+    "rate": 0.332,
+    "wilson": [
+     0.2992277072010605,
+     0.3664844965639473
+    ],
+    "cluster_boot": [
+     0.32666666666666666,
+     0.3373333333333333
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     0.0,
+     0.0050958445387134085
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 257.0,
+    "rate": 0.3426666666666667,
+    "wilson": [
+     0.3095794393228301,
+     0.3773573864253518
+    ],
+    "cluster_boot": [
+     0.20266666666666666,
+     0.496
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 68.0,
+    "rate": 0.09066666666666667,
+    "wilson": [
+     0.07214955363608883,
+     0.11335557775960459
+    ],
+    "cluster_boot": [
+     0.03866666666666667,
+     0.14803333333333316
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 297.0,
+    "rate": 0.99,
+    "wilson": [
+     0.9710165064181933,
+     0.9965933815887595
+    ],
+    "cluster_boot": [
+     0.97,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 286.0,
+    "rate": 0.9533333333333334,
+    "wilson": [
+     0.9232026394822935,
+     0.972001066428901
+    ],
+    "cluster_boot": [
+     0.9113166666666666,
+     0.9893333333333334
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 15.0,
+    "rate": 0.05,
+    "wilson": [
+     0.030531640512013805,
+     0.08084703376731518
+    ],
+    "cluster_boot": [
+     0.0033333333333333335,
+     0.11666666666666667
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 240.0,
+    "rate": 0.8,
+    "wilson": [
+     0.7510710758191262,
+     0.8413431413279878
+    ],
+    "cluster_boot": [
+     0.6,
+     1.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 234.0,
+    "rate": 0.78,
+    "wilson": [
+     0.7297473816630526,
+     0.8231725543409205
+    ],
+    "cluster_boot": [
+     0.58,
+     0.9733333333333334
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 286.4,
+    "rate": 0.9546666666666666,
+    "wilson": [
+     0.9232026394822935,
+     0.972001066428901
+    ],
+    "cluster_boot": [
+     0.9133166666666667,
+     0.9893333333333334
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 240.0,
+    "rate": 0.8,
+    "wilson": [
+     0.7510710758191262,
+     0.8413431413279878
+    ],
+    "cluster_boot": [
+     0.6,
+     1.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 240.0,
+    "rate": 0.8,
+    "wilson": [
+     0.7510710758191262,
+     0.8413431413279878
+    ],
+    "cluster_boot": [
+     0.6,
+     1.0
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 5.3999999999999995,
+    "rate": 0.018,
+    "wilson": [
+     0.007139477305428632,
+     0.038415395068665474
+    ],
+    "cluster_boot": [
+     0.0,
+     0.041999999999999996
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 288.0,
+    "rate": 0.96,
+    "wilson": [
+     0.9313957876817327,
+     0.9769726786105086
+    ],
+    "cluster_boot": [
+     0.93325,
+     0.9833333333333333
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 263.0,
+    "rate": 0.8766666666666667,
+    "wilson": [
+     0.8346262756019334,
+     0.909182685927221
+    ],
+    "cluster_boot": [
+     0.8365833333333333,
+     0.9133333333333333
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 10,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 287.2,
+    "rate": 0.9573333333333333,
+    "wilson": [
+     0.927282534081179,
+     0.974503552020539
+    ],
+    "cluster_boot": [
+     0.9386666666666668,
+     0.9740000000000002
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 261.0,
+    "rate": 0.87,
+    "wilson": [
+     0.8272195703325029,
+     0.9034246308156042
+    ],
+    "cluster_boot": [
+     0.8333333333333334,
+     0.9
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 157.0,
+    "rate": 0.5233333333333333,
+    "wilson": [
+     0.4668783227751775,
+     0.5791983385584868
+    ],
+    "cluster_boot": [
+     0.46,
+     0.5933333333333334
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 30,
+   "planted_cards": 600,
+   "iforest_miss100": {
+    "misses": 600.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9936382988865771,
+     0.9999999999999998
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 600.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9936382988865771,
+     0.9999999999999998
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 600.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9936382988865771,
+     0.9999999999999998
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 64.39999999999999,
+    "rate": 0.10733333333333332,
+    "wilson": [
+     0.08442099078158063,
+     0.13391688076097866
+    ],
+    "cluster_boot": [
+     0.06465833333333333,
+     0.1563416666666666
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 600.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9936382988865771,
+     0.9999999999999998
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 600.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9936382988865771,
+     0.9999999999999998
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     4.336808689942018e-19,
+     0.006361701113422819
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     4.336808689942018e-19,
+     0.006361701113422819
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     4.336808689942018e-19,
+     0.006361701113422819
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     4.336808689942018e-19,
+     0.006361701113422819
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 168.0,
+    "rate": 0.28,
+    "wilson": [
+     0.24555996274408468,
+     0.3172391857458214
+    ],
+    "cluster_boot": [
+     0.175,
+     0.385
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 44.0,
+    "rate": 0.07333333333333333,
+    "wilson": [
+     0.05507909939063409,
+     0.09701621889282004
+    ],
+    "cluster_boot": [
+     0.03166666666666667,
+     0.12166666666666667
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 250.8,
+    "rate": 0.8360000000000001,
+    "wilson": [
+     0.7906268321747829,
+     0.8741935670680894
+    ],
+    "cluster_boot": [
+     0.7773333333333334,
+     0.8913333333333334
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 296.0,
+    "rate": 0.9866666666666667,
+    "wilson": [
+     0.9662244695197068,
+     0.9948030382967227
+    ],
+    "cluster_boot": [
+     0.97,
+     1.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 243.0,
+    "rate": 0.81,
+    "wilson": [
+     0.7617962077665443,
+     0.8503651499521403
+    ],
+    "cluster_boot": [
+     0.76,
+     0.8566666666666667
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 299.0,
+    "rate": 0.9966666666666667,
+    "wilson": [
+     0.9813633061033494,
+     0.9994113422846503
+    ],
+    "cluster_boot": [
+     0.9913333333333333,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 36.599999999999994,
+    "rate": 0.12199999999999998,
+    "wilson": [
+     0.09081731407277904,
+     0.1653737243980667
+    ],
+    "cluster_boot": [
+     0.05333333333333334,
+     0.20401666666666657
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 286.0,
+    "rate": 0.9533333333333334,
+    "wilson": [
+     0.9232026394822935,
+     0.972001066428901
+    ],
+    "cluster_boot": [
+     0.93,
+     0.9766666666666667
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 260.0,
+    "rate": 0.8666666666666667,
+    "wilson": [
+     0.8235282375596923,
+     0.9005335833978915
+    ],
+    "cluster_boot": [
+     0.7233333333333334,
+     0.9666666666666667
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 189.0,
+    "rate": 0.63,
+    "wilson": [
+     0.574044554842382,
+     0.682668272588034
+    ],
+    "cluster_boot": [
+     0.45,
+     0.7933333333333333
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 278.40000000000003,
+    "rate": 0.9280000000000002,
+    "wilson": [
+     0.8914686580705395,
+     0.9510760063164669
+    ],
+    "cluster_boot": [
+     0.85,
+     0.9853333333333334
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 64.0,
+    "rate": 0.21333333333333335,
+    "wilson": [
+     0.1707525953326151,
+     0.2631627082823648
+    ],
+    "cluster_boot": [
+     0.17,
+     0.2633333333333333
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 32.0,
+    "rate": 0.10666666666666667,
+    "wilson": [
+     0.07657584884482732,
+     0.146703288673401
+    ],
+    "cluster_boot": [
+     0.08,
+     0.13333333333333333
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 30.0,
+    "rate": 0.1,
+    "wilson": [
+     0.0709479144023,
+     0.13916646273488134
+    ],
+    "cluster_boot": [
+     0.07333333333333333,
+     0.12666666666666668
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 285.0,
+    "rate": 0.95,
+    "wilson": [
+     0.9191529662326848,
+     0.9694683594879862
+    ],
+    "cluster_boot": [
+     0.9233333333333333,
+     0.97
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 212.0,
+    "rate": 0.7066666666666667,
+    "wilson": [
+     0.6527939122809436,
+     0.7553136595315126
+    ],
+    "cluster_boot": [
+     0.65,
+     0.76
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 288.8,
+    "rate": 0.9626666666666667,
+    "wilson": [
+     0.9355461515538872,
+     0.9794046949288777
+    ],
+    "cluster_boot": [
+     0.9239999999999999,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 296.0,
+    "rate": 0.9866666666666667,
+    "wilson": [
+     0.9662244695197068,
+     0.9948030382967227
+    ],
+    "cluster_boot": [
+     0.9766666666666667,
+     0.9966666666666667
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "planted_cards": 300,
+   "iforest_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "iforest_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "iforest_diag_miss100": {
+    "misses": 81.8,
+    "rate": 0.27266666666666667,
+    "wilson": [
+     0.22600557248814482,
+     0.3263925745562579
+    ],
+    "cluster_boot": [
+     0.20531666666666665,
+     0.3366833333333332
+    ]
+   },
+   "iforest_diag_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "ecod_miss100": {
+    "misses": 300.0,
+    "rate": 1.0,
+    "wilson": [
+     0.9873570285785234,
+     1.0
+    ],
+    "cluster_boot": [
+     1.0,
+     1.0
+    ]
+   },
+   "ecod_miss1000": {
+    "misses": 200.0,
+    "rate": 0.6666666666666666,
+    "wilson": [
+     0.6115124564374689,
+     0.7176065530887056
+    ],
+    "cluster_boot": [
+     0.49333333333333335,
+     0.8133333333333334
+    ]
+   },
+   "region_rule_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss100": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "region_rule_res10_miss1000": {
+    "misses": 0.0,
+    "rate": 0.0,
+    "wilson": [
+     8.673617379884035e-19,
+     0.012642971421476655
+    ],
+    "cluster_boot": [
+     0.0,
+     0.0
+    ]
+   },
+   "mccatch_miss100": {
+    "misses": 299.0,
+    "rate": 0.9966666666666667,
+    "wilson": [
+     0.9813633061033494,
+     0.9994113422846503
+    ],
+    "cluster_boot": [
+     0.99,
+     1.0
+    ]
+   },
+   "mccatch_miss1000": {
+    "misses": 290.0,
+    "rate": 0.9666666666666667,
+    "wilson": [
+     0.9397381739273791,
+     0.9817950527459094
+    ],
+    "cluster_boot": [
+     0.9433333333333334,
+     0.9866666666666667
+    ]
+   }
+  }
+ ],
+ "primary": {
+  "definition": "iforest minus mccatch miss rate at top 1000, MG-t, size 40, jitter 0, group 20",
+  "replicates": 30,
+  "planted_cards": 600,
+  "iforest_rate": 1.0,
+  "mccatch_rate": 0.07333333333333333,
+  "difference": 0.9266666666666666,
+  "cluster_boot_95": [
+   0.8783333333333333,
+   0.9666666666666667
+  ],
+  "margin": 0.1,
+  "replicate_seed_pairs_differing": 150,
+  "verdict": "iforest misses more (interval above the margin)"
+ },
+ "secondary_contrast_MG-$": {
+  "definition": "iforest minus mccatch miss rate at top 1000, MG-$, size 40, jitter 0, group 20",
+  "replicates": 15,
+  "planted_cards": 300,
+  "iforest_rate": 0.0,
+  "mccatch_rate": 0.8,
+  "difference": -0.8,
+  "cluster_boot_95": [
+   -1.0,
+   -0.6
+  ],
+  "margin": 0.1,
+  "replicate_seed_pairs_differing": 60,
+  "verdict": "iforest misses fewer (interval below minus the margin)"
+ },
+ "secondary_contrast_Small-$": {
+  "definition": "iforest minus mccatch miss rate at top 1000, Small-$, size 40, jitter 0, group 20",
+  "replicates": 15,
+  "planted_cards": 300,
+  "iforest_rate": 0.0,
+  "mccatch_rate": 0.0,
+  "difference": 0.0,
+  "cluster_boot_95": [
+   0.0,
+   0.0
+  ],
+  "margin": 0.1,
+  "replicate_seed_pairs_differing": 0,
+  "verdict": "tie (interval inside the margin)"
+ },
+ "null": {
+  "iforest": {
+   "top100_honest_kinds_sum": [
+    1351,
+    136,
+    13
+   ]
+  },
+  "iforest_diag": {
+   "top100_honest_kinds_sum": [
+    1340,
+    156,
+    4
+   ]
+  },
+  "ecod": {
+   "top100_honest_kinds_sum": [
+    1033,
+    39,
+    428
+   ]
+  },
+  "region_rule": {
+   "top100_honest_kinds_sum": [
+    420,
+    56,
+    1024
+   ]
+  },
+  "mccatch": {
+   "top100_honest_kinds_sum": [
+    203,
+    995,
+    302
+   ]
+  }
+ }
+}

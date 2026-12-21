@@ -1,0 +1,17 @@
+# Evaluation measures
+Evaluation measures AUROC 0.9597819348327566
+Evaluation measures AUPRC 0.4954895428228352
+Evaluation measures AUPRGC 0.9999758337600578
+Evaluation measures Average Precision 0.8480620258431547
+Evaluation measures R-Precision 0.8610526315789474
+Evaluation measures Maximum F1 0.8627450980392156
+Evaluation measures DCG 16.19945013135335
+Evaluation measures NDCG 0.9487795803171863
+# Adjusted for chance
+Adjusted for chance Adjusted AUROC 0.9195638696655133
+Adjusted for chance Adjusted AUPRC 0.4953190632403656
+Adjusted for chance Adjusted AUPRGC 0.9999516675201157
+Adjusted for chance Adjusted AveP 0.8480106843456158
+Adjusted for chance Adjusted R-Prec 0.8610056797486797
+Adjusted for chance Adjusted Max F1 0.8626987181118121
+Adjusted for chance Adjusted DCG 0.9296447515691376

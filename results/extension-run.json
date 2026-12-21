@@ -1,0 +1,39 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- <pkg>/environment/.venv/bin/python <pkg>/scripts/run_extension.py eval1 --workers 4; then <pkg>/environment/.venv/bin/python <pkg>/scripts/analyze_extension.py eval1; then (AMENDMENT-1) <pkg>/environment/.venv/bin/python <pkg>/scripts/analyze_boot10k.py eval1",
+ "started": "2026-12-09T08:17:14+0530",
+ "finished": "2026-12-09T08:32:01+0530",
+ "queued_at": "2026-12-09T08:01:12+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/eval1/plan.json",
+  "results/extension/eval1/progress.jsonl",
+  "results/extension/eval1/analysis.json",
+  "results/extension/eval1/analysis-boot10k.json",
+  "results/stage9-logs/eval1.attempt2.console.log",
+  "results/stage9-logs/analyze.log",
+  "results/stage9-logs/analyze-boot10k.log"
+ ],
+ "receipts": 240,
+ "receipts_dir": "results/extension/eval1/receipts",
+ "replicates": 240,
+ "mccatch_errors": 0,
+ "seal_checked": "integrity.check_seal returned no problems before the run (runner checks it again at start)",
+ "earlier_attempts": [
+  {
+   "attempt": 1,
+   "log": "results/stage9-logs/eval1.attempt1.console.log",
+   "what": "prt heavy wrapper received SIGTERM (exit 143) at 2026-12-09T07:58:32+0530 while still queued; the runner never started and results/extension/eval1 was never created"
+  }
+ ],
+ "sha256": {
+  "results/extension/eval1/plan.json": "d5680c02a6be49045b5c34285fc99bf73248938e00eeb2f28528e58c3a21ceec",
+  "results/extension/eval1/progress.jsonl": "c2b906ff7425a7b85f95753b0dd8164dd8cb90e0c332c4a9fab50736a8b63272",
+  "results/extension/eval1/analysis.json": "904277a2076d9efd775c7c0a36522685128cfda9861ba2abd0612287c07439ef",
+  "results/extension/eval1/analysis-boot10k.json": "d333568f8969145f3fb94144950ee419e2aee0a045e2fa426a39c13af351fd2b",
+  "results/stage9-logs/eval1.attempt2.console.log": "9561d734040e3e5c6d6f272bfe342d615e226e9571abb1badd41e8bf6fd299cb",
+  "results/stage9-logs/analyze.log": "549efe94ccb9a64fde63525a9ebc6e61ff5d4170138c8b5ce1491a5e68f76c12",
+  "results/stage9-logs/analyze-boot10k.log": "132ff82b53927194e8abc01b70b38a479d571fe92e6d70b81667000e4734a729"
+ },
+ "label": "actual local execution"
+}

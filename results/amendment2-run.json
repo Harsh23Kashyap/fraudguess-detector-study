@@ -1,0 +1,53 @@
+{
+ "ran": true,
+ "label": "actual local execution",
+ "amendment": "AMENDMENT-2.md",
+ "seal": "results/freeze-amendment2.json",
+ "seal_checked": "check_seal on results/freeze.json and results/freeze-amendment2.json returned no problems before the run (the runner checks both again at start)",
+ "command": "cd ../../toolkit && PRT_HEAVY_GB=8 python3 -m prt heavy -- <pkg>/environment/.venv/bin/python <pkg>/scripts/run_amendment2.py a2run1 --workers 6 --resume; then <pkg>/environment/.venv/bin/python <pkg>/scripts/analyze_amendment2.py a2run1",
+ "launcher": "private/scratch/a2run1-launch.sh (detached)",
+ "queued_at": "2026-12-15T06:44:48+0530",
+ "started": "2026-12-15T06:44:48+0530",
+ "finished": "2026-12-15T07:10:53+0530",
+ "analysis_finished": "2026-12-15T07:10:55+0530",
+ "exit_code": 0,
+ "analysis_exit_code": 0,
+ "prt_heavy_gb_declared": 8,
+ "peak_basis": "development smoke: 0.61 GB peak resident per process, 6 workers each a Python process and a McCatch JVM",
+ "outputs": [
+  "results/amendment2/a2run1/plan.json",
+  "results/amendment2/a2run1/progress.jsonl",
+  "results/amendment2/a2run1/analysis.json",
+  "results/amendment2/a2run1/starts.log",
+  "results/amendment2-logs/a2run1.launch.log",
+  "results/amendment2-logs/a2run1.console.log",
+  "results/amendment2-logs/a2run1.analyze.log",
+  "results/amendment2-logs/venv-build.log",
+  "results/ruling1-reanalysis.json"
+ ],
+ "receipts": 405,
+ "receipts_dir": "results/amendment2/a2run1/receipts",
+ "scores_dir": "results/amendment2/a2run1/scores",
+ "replicates": 405,
+ "mccatch_errors": 0,
+ "resumes": 0,
+ "rescore_checks": {
+  "replicates": 75,
+  "mccatch_hash_equal": 75,
+  "sealed_miss_fields": 870,
+  "sealed_miss_fields_equal": 870
+ },
+ "separate_post_hoc": "results/ruling1-reanalysis.json from scripts/reanalyze_ruling1.py (stored eval1 fields only, not sealed, declared post hoc)",
+ "first_record_kept": "results/extension-run.json (eval1, PROTOCOL.md) is the first run record and is not edited",
+ "sha256": {
+  "results/amendment2/a2run1/plan.json": "cdd453b4b179ee01771e13ca8f03e4fd7fb542c78a5296262d168d486b24f91e",
+  "results/amendment2/a2run1/progress.jsonl": "785d726c73132d71a319e03cb1ed3fff253812c036887c115fadfaaab9b759f1",
+  "results/amendment2/a2run1/analysis.json": "8ce51e83574658e729950fdf49cfac87a476d244630e323cbb2cbd48c430428b",
+  "results/amendment2/a2run1/starts.log": "5369d43c1c6f9a5c85f3837ab49cdc2d9c1cac2fd8e435b5ccf80dc28b45daa5",
+  "results/amendment2-logs/a2run1.launch.log": "f2e3396aec788067de46e9fe1036a7ca08b6007709a6f2f1b6c22cafb13d887b",
+  "results/amendment2-logs/a2run1.console.log": "e8644431cc67eb946363b4ff6f536c5e4919626303bee562e58b20f1fa4ae94f",
+  "results/amendment2-logs/a2run1.analyze.log": "c3e203534f3e9425d5f3b3100446722685ac5ecc85fad67e4cf82135ceb4cb87",
+  "results/amendment2-logs/venv-build.log": "a27ae5f8267e1f057270c3a3ce72e6041cbf93b9e48ecb8ec2e5e114721d69ff",
+  "results/ruling1-reanalysis.json": "abafe7dad264754e09755b607eaff9fd8de8f7143f33b8a9c59de9be14da1f79"
+ }
+}

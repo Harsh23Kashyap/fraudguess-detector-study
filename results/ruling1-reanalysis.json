@@ -1,0 +1,1783 @@
+{
+ "label": "declared post-hoc re-analysis of stored eval1 fields",
+ "source": "results/extension/eval1/progress.jsonl",
+ "boot_resamples": 10000,
+ "cells": [
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 1,
+   "jitter": 0,
+   "replicates": 30,
+   "n_cards": [
+    20001
+   ],
+   "top100_fraction": [
+    0.004999750012499375
+   ],
+   "top1000_fraction": [
+    0.04999750012499375
+   ],
+   "mccatch_distinct_scores": {
+    "min": 12,
+    "median": 13.0,
+    "max": 13
+   },
+   "planted_cards": 30,
+   "mccatch_best_rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "mccatch_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    2651,
+    3361,
+    3378,
+    2798,
+    3079,
+    3720,
+    4599,
+    3647,
+    3800,
+    2856,
+    3337,
+    3521,
+    3241,
+    2813,
+    3920,
+    3637,
+    3322,
+    3670,
+    2712,
+    3572,
+    3696,
+    2622,
+    4327,
+    3654,
+    2850,
+    2780,
+    2766,
+    3341,
+    3240,
+    3028
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 30
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 30
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 5,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20005
+   ],
+   "top100_fraction": [
+    0.0049987503124218945
+   ],
+   "top1000_fraction": [
+    0.04998750312421894
+   ],
+   "mccatch_distinct_scores": {
+    "min": 12,
+    "median": 13.0,
+    "max": 13
+   },
+   "planted_cards": 75,
+   "mccatch_best_rank": [
+    0,
+    0,
+    0,
+    208,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    231,
+    0,
+    0
+   ],
+   "mccatch_miss100": {
+    "rate": 0.10666666666666667,
+    "cluster_boot_95": [
+     0.0,
+     0.26666666666666666
+    ],
+    "replicates_with_zero_misses": 13,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.04,
+    "cluster_boot_95": [
+     0.0,
+     0.12
+    ],
+    "replicates_with_zero_misses": 14,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    2883,
+    3207,
+    3289,
+    2729,
+    2964,
+    3121,
+    3698,
+    3140,
+    3233,
+    3875,
+    2890,
+    3045,
+    3157,
+    3502,
+    2975
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "group",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 50,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20050
+   ],
+   "top100_fraction": [
+    0.004987531172069825
+   ],
+   "top1000_fraction": [
+    0.04987531172069826
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 750,
+   "mccatch_best_rank": [
+    27,
+    2,
+    20,
+    24,
+    228,
+    1,
+    32,
+    0,
+    0,
+    1,
+    28,
+    2,
+    0,
+    3,
+    0
+   ],
+   "mccatch_miss100": {
+    "rate": 0.3426666666666667,
+    "cluster_boot_95": [
+     0.19333333333333333,
+     0.49466666666666664
+    ],
+    "replicates_with_zero_misses": 5,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.09066666666666667,
+    "cluster_boot_95": [
+     0.04,
+     0.14666666666666667
+    ],
+    "replicates_with_zero_misses": 6,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    1924,
+    1520,
+    1078,
+    1949,
+    2542,
+    1851,
+    1591,
+    1446,
+    2035,
+    2127,
+    738,
+    1996,
+    2012,
+    1710,
+    889
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 0.9783999999999999,
+    "cluster_boot_95": [
+     0.9568,
+     0.9965333333333333
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 10
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.336,
+    "cluster_boot_95": [
+     0.332,
+     0.34
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "null",
+   "kind": "none",
+   "size": 0,
+   "group": 0,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20000
+   ],
+   "top100_fraction": [
+    0.005
+   ],
+   "top1000_fraction": [
+    0.05
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    20000,
+    20000,
+    1254,
+    1,
+    20000,
+    1165,
+    4,
+    20000,
+    20000,
+    1167,
+    1335,
+    3,
+    1119,
+    1188,
+    20000
+   ],
+   "mccatch_miss100": {
+    "rate": 0.8,
+    "cluster_boot_95": [
+     0.6,
+     1.0
+    ],
+    "replicates_with_zero_misses": 3,
+    "replicates_all_missed": 12
+   },
+   "mccatch_miss1000": {
+    "rate": 0.78,
+    "cluster_boot_95": [
+     0.58,
+     0.9733333333333334
+    ],
+    "replicates_with_zero_misses": 3,
+    "replicates_all_missed": 6
+   },
+   "iforest_best_rank": [
+    300,
+    111,
+    129,
+    155,
+    187,
+    128,
+    142,
+    151,
+    216,
+    242,
+    186,
+    154,
+    150,
+    197,
+    228
+   ],
+   "iforest_miss100": {
+    "rate": 0.99,
+    "cluster_boot_95": [
+     0.97,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 14
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    68,
+    26,
+    2,
+    29,
+    47,
+    2,
+    26,
+    56,
+    23,
+    2,
+    2,
+    2,
+    2,
+    2,
+    26
+   ],
+   "region_rule_miss100": {
+    "rate": 0.05,
+    "cluster_boot_95": [
+     0.0033333333333333335,
+     0.11333333333333333
+    ],
+    "replicates_with_zero_misses": 11,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 12
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    20000,
+    2844,
+    20000,
+    20000,
+    2,
+    4522,
+    20000,
+    4,
+    20000,
+    1,
+    20000,
+    20000,
+    20000,
+    20000,
+    20000
+   ],
+   "mccatch_miss100": {
+    "rate": 0.8,
+    "cluster_boot_95": [
+     0.6,
+     1.0
+    ],
+    "replicates_with_zero_misses": 3,
+    "replicates_all_missed": 12
+   },
+   "mccatch_miss1000": {
+    "rate": 0.8,
+    "cluster_boot_95": [
+     0.6,
+     1.0
+    ],
+    "replicates_with_zero_misses": 3,
+    "replicates_all_missed": 12
+   },
+   "iforest_best_rank": [
+    175,
+    361,
+    235,
+    308,
+    277,
+    108,
+    222,
+    305,
+    248,
+    240,
+    231,
+    226,
+    327,
+    327,
+    190
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    33,
+    231,
+    1187,
+    20,
+    1269,
+    2709,
+    1312,
+    1242,
+    209,
+    190,
+    1175,
+    212,
+    24,
+    26,
+    1303
+   ],
+   "mccatch_miss100": {
+    "rate": 0.96,
+    "cluster_boot_95": [
+     0.93,
+     0.9833333333333333
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 8
+   },
+   "mccatch_miss1000": {
+    "rate": 0.8766666666666667,
+    "cluster_boot_95": [
+     0.8366666666666667,
+     0.9166666666666666
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 2
+   },
+   "iforest_best_rank": [
+    1569,
+    1741,
+    1811,
+    1661,
+    2150,
+    2374,
+    1393,
+    2940,
+    2662,
+    2419,
+    2984,
+    1959,
+    2172,
+    2013,
+    2815
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 10,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 12
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    35,
+    18,
+    259,
+    231,
+    214,
+    28,
+    204,
+    247,
+    222,
+    22,
+    231,
+    191,
+    34,
+    202,
+    218
+   ],
+   "mccatch_miss100": {
+    "rate": 0.87,
+    "cluster_boot_95": [
+     0.8333333333333334,
+     0.9033333333333333
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.5233333333333333,
+    "cluster_boot_95": [
+     0.46,
+     0.59
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    4326,
+    3547,
+    3672,
+    4080,
+    4450,
+    5170,
+    4097,
+    3164,
+    5383,
+    3204,
+    4876,
+    4794,
+    3531,
+    3426,
+    4115
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 30,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 600,
+   "mccatch_best_rank": [
+    28,
+    0,
+    0,
+    31,
+    29,
+    1,
+    0,
+    22,
+    0,
+    0,
+    0,
+    2,
+    0,
+    22,
+    0,
+    0,
+    0,
+    1,
+    22,
+    0,
+    31,
+    20,
+    0,
+    227,
+    1,
+    1,
+    215,
+    0,
+    1,
+    1
+   ],
+   "mccatch_miss100": {
+    "rate": 0.28,
+    "cluster_boot_95": [
+     0.175,
+     0.39166666666666666
+    ],
+    "replicates_with_zero_misses": 12,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.07333333333333333,
+    "cluster_boot_95": [
+     0.03166666666666667,
+     0.12166666666666667
+    ],
+    "replicates_with_zero_misses": 20,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    2020,
+    2327,
+    2696,
+    2239,
+    2913,
+    2056,
+    2501,
+    2240,
+    1925,
+    2001,
+    1258,
+    2846,
+    2614,
+    2321,
+    2220,
+    1805,
+    1883,
+    1835,
+    3286,
+    2445,
+    2235,
+    2901,
+    2400,
+    2137,
+    2297,
+    3794,
+    2326,
+    1790,
+    2544,
+    2704
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 30
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 30
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 30,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "MG-t",
+   "size": 40,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    1174,
+    189,
+    219,
+    207,
+    1238,
+    198,
+    1251,
+    225,
+    197,
+    1153,
+    207,
+    1264,
+    1373,
+    1360,
+    208
+   ],
+   "mccatch_miss100": {
+    "rate": 0.9866666666666667,
+    "cluster_boot_95": [
+     0.97,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 12
+   },
+   "mccatch_miss1000": {
+    "rate": 0.81,
+    "cluster_boot_95": [
+     0.76,
+     0.8566666666666667
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    4954,
+    6849,
+    6309,
+    4703,
+    5401,
+    5178,
+    5941,
+    5256,
+    5897,
+    5560,
+    9150,
+    6231,
+    5423,
+    6882,
+    6888
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 12
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    198,
+    219,
+    223,
+    1227,
+    1214,
+    18,
+    187,
+    205,
+    1172,
+    173,
+    182,
+    1130,
+    1075,
+    2,
+    206
+   ],
+   "mccatch_miss100": {
+    "rate": 0.8666666666666667,
+    "cluster_boot_95": [
+     0.72,
+     0.9666666666666667
+    ],
+    "replicates_with_zero_misses": 1,
+    "replicates_all_missed": 7
+   },
+   "mccatch_miss1000": {
+    "rate": 0.63,
+    "cluster_boot_95": [
+     0.44666666666666666,
+     0.7966666666666666
+    ],
+    "replicates_with_zero_misses": 1,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    119,
+    115,
+    152,
+    299,
+    110,
+    136,
+    111,
+    214,
+    175,
+    115,
+    114,
+    168,
+    191,
+    213,
+    165
+   ],
+   "iforest_miss100": {
+    "rate": 0.9966666666666667,
+    "cluster_boot_95": [
+     0.9906666666666666,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 13
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 10,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    1273,
+    177,
+    218,
+    216,
+    223,
+    1268,
+    239,
+    193,
+    31,
+    187,
+    228,
+    202,
+    220,
+    197,
+    211
+   ],
+   "mccatch_miss100": {
+    "rate": 0.95,
+    "cluster_boot_95": [
+     0.9266666666666666,
+     0.97
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 5
+   },
+   "mccatch_miss1000": {
+    "rate": 0.7066666666666667,
+    "cluster_boot_95": [
+     0.6533333333333333,
+     0.7566666666666667
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    540,
+    313,
+    464,
+    367,
+    655,
+    545,
+    299,
+    331,
+    277,
+    177,
+    319,
+    284,
+    269,
+    201,
+    294
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    5,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.10666666666666667,
+    "cluster_boot_95": [
+     0.08,
+     0.13333333333333333
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.1,
+    "cluster_boot_95": [
+     0.07333333333333333,
+     0.12666666666666668
+    ],
+    "replicates_with_zero_misses": 1,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 0,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 12,
+    "median": 13.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mccatch_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "mccatch_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "iforest_best_rank": [
+    171,
+    123,
+    217,
+    199,
+    142,
+    188,
+    73,
+    168,
+    70,
+    125,
+    117,
+    160,
+    145,
+    110,
+    216
+   ],
+   "iforest_miss100": {
+    "rate": 0.9626666666666667,
+    "cluster_boot_95": [
+     0.9246666666666666,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 12
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  },
+  {
+   "block": "types",
+   "kind": "Small-$",
+   "size": 40,
+   "group": 20,
+   "jitter": 10,
+   "replicates": 15,
+   "n_cards": [
+    20020
+   ],
+   "top100_fraction": [
+    0.004995004995004995
+   ],
+   "top1000_fraction": [
+    0.04995004995004995
+   ],
+   "mccatch_distinct_scores": {
+    "min": 11,
+    "median": 12.0,
+    "max": 13
+   },
+   "planted_cards": 300,
+   "mccatch_best_rank": [
+    2787,
+    1151,
+    2773,
+    207,
+    1240,
+    1276,
+    2765,
+    1062,
+    2756,
+    2703,
+    2720,
+    20000,
+    2793,
+    193,
+    1162
+   ],
+   "mccatch_miss100": {
+    "rate": 0.9966666666666667,
+    "cluster_boot_95": [
+     0.99,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 14
+   },
+   "mccatch_miss1000": {
+    "rate": 0.9666666666666667,
+    "cluster_boot_95": [
+     0.9433333333333334,
+     0.9866666666666667
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 8
+   },
+   "iforest_best_rank": [
+    402,
+    484,
+    405,
+    285,
+    545,
+    316,
+    300,
+    354,
+    481,
+    289,
+    371,
+    474,
+    383,
+    505,
+    663
+   ],
+   "iforest_miss100": {
+    "rate": 1.0,
+    "cluster_boot_95": [
+     1.0,
+     1.0
+    ],
+    "replicates_with_zero_misses": 0,
+    "replicates_all_missed": 15
+   },
+   "iforest_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_best_rank": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "region_rule_miss100": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   },
+   "region_rule_miss1000": {
+    "rate": 0.0,
+    "cluster_boot_95": [
+     0.0,
+     0.0
+    ],
+    "replicates_with_zero_misses": 15,
+    "replicates_all_missed": 0
+   }
+  }
+ ]
+}

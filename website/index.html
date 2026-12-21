@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>FraudGuess detector study: planted fraud cards outlier detectors miss</title>
+<meta name="description" content="A reproduction of McCatch and a simulator test of the detectors FraudGuess plans for marking suspicious cards, with a flip-point sweep and a case bench.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planted fraud cards that outlier detectors miss">
+<meta property="og:description" content="How many planted MG-t fraud cards Isolation Forest and McCatch miss on a card simulator, and the share of honest batch payers at which McCatch's lead disappears.">
+<meta property="og:image" content="__SITE_URL__share.jpg">
+<meta property="og:url" content="__SITE_URL__">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__SITE_URL__">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fcfaf8">
+<meta name="site-kind" content="tech">
+<meta name="page-type" content="product">
+<style>
+html:root {
+  --p-bg: #fcfaf8; --p-surface: #f6f3f0; --p-ink: #17130f; --p-muted: #605a53;
+  --p-accent: #baa6a1; --p-accent-ink: #17130f; --p-action: #6e5c57; --p-action-ink: #fcfaf8;
+  --p-inv-bg: #17130f; --p-inv-surface: #24201b; --p-inv-ink: #fcfaf8; --p-inv-muted: #aaa39d;
+  --p-inv-accent: #baa6a1; --p-inv-accent-ink: #17130f; --p-inv-action: #baa6a1; --p-inv-action-ink: #17130f;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-text: "Figtree Variable", "Avenir Next", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --display-axes: normal;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/cursor-spotlight/moment.js">
+</head>
+<!-- type: product (site-kind tech: a research study of fraud detectors)
+     deal: hero collage (dealt with --type software --kind tech --has ui; the product deal had no hero for UI material),
+     palette ash rose on warm paper (the dealt fintech green was taken in the design registry), type Fraunces / Figtree,
+     nav nav-centre, close close-type, footer footer-columns, rhythm dark-band, buttons solid, mark ring
+     moments: cursor-spotlight on the hero frame -->
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>FraudGuess study</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#paper">Paper</a></div>
+      <div class="nav__item"><a class="nav__link" href="#reproduction">Reproduction</a></div>
+      <div class="nav__item"><a class="nav__link" href="#flip">Study</a></div>
+      <div class="nav__item"><a class="nav__link" href="#limits">Limits</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#bench">Compare the detectors</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero hero--collage" id="top" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero-notice">Question: how many planted fraud cards does each planned detector miss?</p>
+        <h1 id="hero-h">FraudGuess: which bursts do detectors miss?</h1>
+        <p class="hero__lead">In our simulator, Isolation Forest missed 600 of 600 planted MG-t cards at top 1000 (about 5% of cards) and McCatch 44. With 1% honest batch payers, McCatch missed nearly all too.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#bench">Compare the detectors<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#paper">Read the paper's plan</a></div>
+      </div>
+      <div class="hero__art span-6 start-7" data-moment="cursor-spotlight" data-moment-opts='{"rest": [0.74, 0.26], "radius": 460}' role="img" aria-label="The planted-card ledger of the primary cell: 30 replicates of 20 cards. Isolation Forest leaves all 600 outside its top 1000 alerts; McCatch leaves 44. At a 1% budget McCatch misses 0.202 with no batch payers and 0.993 with 1%.">
+        <div class="ly-piece ly-piece--main lw" aria-hidden="true">
+          <div class="lw__bar"><span class="lw__dots"><i></i><i></i><i></i></span><span>Primary cell: MG-t, groups of 20, top 1000 alerts</span></div>
+          <div class="lw__body">
+            <div class="lw__col"><p class="lw__name">Isolation Forest</p><p class="lw__count"><b>600</b> of 600 missed</p><div class="lw__grid" data-ledger="iforest"></div></div>
+            <div class="lw__col"><p class="lw__name">McCatch</p><p class="lw__count"><b>44</b> of 600 missed</p><div class="lw__grid" data-ledger="mccatch"></div></div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note lw-note" aria-hidden="true">
+          <p class="lw-note__head">McCatch misses at a 1% budget</p>
+          <p class="lw-note__line">No batch payers <b>0.202</b></p>
+          <p class="lw-note__line">1% batch payers <b>0.993</b></p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="paper" style="--hm: 2" aria-labelledby="paper-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="paper-h">What FraudGuess does by hand. <span class="muted">Sec. 3.3 plans a detector for one step.</span></h2></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4 measure">
+          <p>FraudGuess (Cordeiro, Lee and Faloutsos) turns each card's transactions into four features and plots them as heatmaps. An analyst marks the cards that sit apart, and a human labels each marked group as a new fraud type (Algorithm 1, line 6).</p>
+          <p>Its three burst shapes: MG-t, many transactions at one gap; MG-$, many at one amount; Small-$, many small amounts.</p>
+          <blockquote class="pull">"We are currently doing manual detection of outliers and suspicious points in our heatmaps. In the near future, we plan to use some of the outlier detection methods in the background Section 2, like Isolation Forest, Gen2Out, etc."</blockquote>
+          <p class="t-small">FraudGuess, arXiv 2509.15493v2, Sec. 3.3. The paper releases no code or data.</p>
+        </div>
+        <figure class="flow span-6 start-7" role="img" aria-label="FraudGuess as a pipeline: transactions become four per-card features, then heatmaps; an analyst marks outlying cards today and a detector is planned for that step; a human labels each group.">
+          <ol class="flow__steps" aria-hidden="true">
+            <li><span class="flow__ic" data-lucide="receipt"></span><span><b>Transactions</b> per card</span></li>
+            <li><span class="flow__ic" data-lucide="table"></span><span><b>Four features</b>, log scale</span></li>
+            <li><span class="flow__ic" data-lucide="grid"></span><span><b>Heatmaps</b> of feature pairs</span></li>
+            <li class="is-planned"><span class="flow__ic" data-lucide="scan"></span><span><b>Marking</b> by an analyst today, a detector planned</span></li>
+            <li><span class="flow__ic" data-lucide="user"></span><span><b>Labelling</b> stays with a human</span></li>
+          </ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="reproduction" style="--hm: 2" aria-labelledby="repro-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="repro-h">McCatch reproduced on the released HTTP file</h2><p class="measure">The authors' McCatch Java code, compiled unchanged against ELKI 0.8.0, scored the released network-traffic file on this laptop.</p></div>
+      <div class="grid grid--top fill">
+        <dl class="rows rows--spec span-6">
+          <div class="rows__row"><dt>Points scored</dt><dd>222,027</dd></div>
+          <div class="rows__row"><dt>AUROC, ours</dt><dd>0.95978</dd></div>
+          <div class="rows__row"><dt>AUROC, paper</dt><dd>0.96</dd></div>
+          <div class="rows__row"><dt>All-attack microcluster, ours</dt><dd>29 members, all labelled attacks</dd></div>
+          <div class="rows__row"><dt>Microcluster in the paper's text</dt><dd>30 members</dd></div>
+        </dl>
+        <figure class="mc span-6 start-7" role="img" aria-label="The 29 members of the McCatch microcluster on the HTTP file whose members are all labelled attacks, and one dashed square for the 30th member the paper's text reports.">
+          <div class="mc__dots" data-microcluster aria-hidden="true"></div>
+          <ul class="mc__key t-small" aria-hidden="true"><li><i class="is-attack"></i>Found by our run, labelled attack</li><li><i class="is-paper"></i>The 30th member in the paper's text</li></ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flip" style="--hm: 2" aria-labelledby="flip-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="flip-h">Flip point: MG-t cards at a 1% budget as batch payers grow</h2><p class="measure"><span class="nw">AMENDMENT-2</span> was locally hash-sealed before it ran. It added honest batch payers, cards that pay at one fixed period. At a 1% budget (200 of 20,020 cards) McCatch missed 0.202 of 300 planted MG-t cards with none and 0.993 once they were 1% of the cohort. Isolation Forest missed 1.000 in both.</p></div>
+      <div class="grid grid--top">
+        <figure class="flipc span-6">
+          <fieldset class="flipc__budget" data-flip-budget></fieldset>
+          <p class="flipc__key t-small" aria-hidden="true"><span class="flipc__item"><span class="flipc__k flipc__k--mc"></span>McCatch, with its cluster 95% interval</span><span class="flipc__item"><span class="flipc__k flipc__k--if"></span>Isolation Forest</span></p>
+          <div class="flipc__plot" data-flip-chart role="img" aria-label="Miss rate on planted MG-t cards by share of honest batch payers at a 1% budget: McCatch 0.202 with none and 0.993 with 1%; Isolation Forest 1.000 at every share."></div>
+        </figure>
+        <article class="card card--open rule span-6 start-7">
+          <h3>Flip-point rule for real card data</h3>
+          <p>Count the honest cards in the MG-t corner of the transactions vs distinct-gaps heatmap. In our simulator, a share of 1% was enough for McCatch to lose MG-t at every budget from 0.1% to 5%.</p>
+          <p>The verdict, Isolation Forest minus McCatch, goes from "Isolation Forest misses more" (0.798, 95% 0.705 to 0.885) to a tie at 1%, 2%, 5% and 10%. The tie is both detectors missing nearly every planted card.</p>
+          <p class="flipc__readout rule__now t-small" id="flip-readout" aria-live="polite"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="study" aria-labelledby="study-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="study-h">Sealed primary: MG-t cards at the top-1000 budget</h2><p class="measure">The first sealed run planted 600 MG-t cards over 30 replicates among 20,020 simulated cards; top 1000 is about 5% of them. Isolation Forest minus McCatch: 0.927, paired cluster bootstrap 95% 0.878 to 0.967. Over every McCatch tie-break its rate lies between 0.053 and 0.138.</p></div>
+      <figure class="chart">
+        <div class="chart__plot" data-primary-chart role="img" aria-label="Miss rate at the top-1000 budget on the primary cell: Isolation Forest 1.000, ECOD 1.000, Isolation Forest with diagonal offsets 0.107, McCatch 0.073, region rule 0.000."></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="cells" style="--hm: 2" aria-labelledby="cells-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="cells-h">Other cells in the FraudGuess simulator study</h2></div>
+      <div class="grid findings">
+        <article class="card card--open span-4"><h3>MG-$ cards at top 1000 and at 1%</h3><p>Every amount is $0.99. At top 1000 Isolation Forest missed 0 of 300 and McCatch 240 (difference -0.800, 95% -1.0 to -0.6). At 1% the difference is -0.007 (95% -0.213 to 0.233), inconclusive.</p><div class="mini" data-mini="mgd" role="img" aria-label="MG-$ cards at top 1000: Isolation Forest 0 of 300 missed, McCatch 240 of 300."></div></article>
+        <article class="card card--open span-4"><h3>Timing jitter on MG-t cards at 1%</h3><p>With positive gaps only, McCatch missed 0.202 at 0 s, 0.223 at 1 and 2 s, 0.990 at 5 s and 0.981 at 10 s of jitter on a 5 s gap (5 s minus 0 s: 0.789, 95% 0.700 to 0.874).</p><div class="mini" data-mini="jitter" role="img" aria-label="McCatch miss rate on MG-t cards at a 1% budget by jitter: 0.202 at 0 s, 0.223 at 1 s, 0.223 at 2 s, 0.990 at 5 s, 0.981 at 10 s."></div></article>
+        <article class="card card--open span-4"><h3>False alarms with nothing planted, top 100</h3><p>Of 1,500 slots, the region rule gave 1,024 to busy small-amount cards (5% of cards), McCatch 995 to recurring payers (10%) and Isolation Forest 1,351 to ordinary cards (85%), about their base rate.</p><div class="mini" data-mini="null" role="img" aria-label="With nothing planted, of 1,500 top-100 slots the region rule gave 1,024 to busy small-amount cards, McCatch 995 to recurring-payment cards and Isolation Forest 1,351 to ordinary cards."></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bench" style="--hm: 2" aria-labelledby="bench-h">
+    <div class="wrap">
+        <div class="section-head"><h2 id="bench-h">Case bench: one planted cell, two detectors</h2><p class="measure">Pick a planted cell from the sealed run and a budget (top 1000 is about 5% of the 20,020 cards), compare two detectors, then download the record. Every number comes from the validated run record.</p></div>
+        <p id="status" class="bench__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="bench__error" hidden>
+          <p>The saved results could not be loaded. Check the connection and try again.</p>
+          <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+        </div>
+        <div id="app" class="bench" data-ui hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="replicates" aria-labelledby="ev-h">
+    <div class="wrap" id="bench-evidence"><div class="section-head"><h2 id="ev-h">Replicate comparison on the case bench</h2></div></div>
+  </section>
+
+  <section class="section ground-surface" id="limits" style="--hm: 2" aria-labelledby="limits-h">
+    <div class="wrap">
+        <div class="section-head"><h2 id="limits-h">What this FraudGuess study replicated and extended</h2></div>
+        <div class="grid grid--top">
+          <div class="span-6 disclosures">
+            <details open><summary>What we replicated</summary><p>The authors' McCatch on all 222,027 points of the released HTTP file: AUROC 0.95978 against the paper's 0.96, and a 29-member microcluster of labelled attacks where the paper's text says 30.</p></details>
+            <details open><summary>What we extended and measured</summary><p>FraudGuess's four features on our simulator, with the paper's three burst shapes planted. We counted planted cards left outside the top 100 and top 1000 alerts of Isolation Forest, McCatch, ECOD and a region rule. <span class="nw">AMENDMENT-2</span> then swept look-alike share, positive-gap jitter and budgets from 0.1% to 5% of the cohort over 405 replicates.</p></details>
+            <details open><summary>What the bench does</summary><p>It reads the validated run record, compares two detectors on one planted cell replicate by replicate and downloads a JSON record with the data hash and claim ids. The bundled checker recomputes every number in it.</p></details>
+          </div>
+          <dl class="rows rows--spec checks span-6 start-7">
+          <div class="rows__row"><dt>Second implementation, sealed run</dt><dd>40 of 40 checks</dd></div>
+          <div class="rows__row"><dt>Second implementation, its rerun</dt><dd>33 of 33 checks</dd></div>
+          <div class="rows__row"><dt>Planted corruptions rejected</dt><dd>12 of 12, each run</dd></div>
+          <div class="rows__row"><dt>Clean rerun of the sealed run</dt><dd>5,580 miss fields, 0 differences</dd></div>
+          <div class="rows__row"><dt>AMENDMENT-2 second implementation</dt><dd>27 of 27 checks, 16 of 16 corruptions</dd></div>
+          <div class="rows__row"><dt>AMENDMENT-2 clean rerun</dt><dd>405 of 405 score vectors, 0 differences</dd></div>
+        </dl>
+        </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="checks" style="--hm: 2" aria-labelledby="checks-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="checks-h">Limits, checks and sources of the FraudGuess study</h2></div>
+      <div class="grid grid--top">
+        <div class="span-6 disclosures">
+          <details open><summary>Limits</summary><p>Every number here comes from our simulator: 20,000 honest cards over 30 days with a card mix we chose, not the institution's data. The batch payer is our own guess at an MG-t look-alike. The region rule knows the three regions by construction. Gen2Out, the second detector the paper names, was not run: it was outside both sealed designs and did not fit the time box.</p></details>
+          <details open><summary>Intervals</summary><p>Cards inside one replicate are clustered, so read the cluster bootstrap over replicates: 0.878 to 0.967 with 2,000 resamples as sealed, 0.880 to 0.967 with 10,000. McCatch ties many cards at the cutoff, so its rate is a range over tie-breaks: 0.053 to 0.138 on the primary. The per-card Wilson intervals on the bench are narrower.</p></details>
+          <details open><summary>Sources and licences</summary><p>FraudGuess: Cordeiro, Lee, Faloutsos, arXiv 2509.15493v2. McCatch: Cordeiro, Faloutsos and others, ICDE 2024; its repository has no licence file, so its code stays out of this site. Fonts: Fraunces and Figtree, SIL Open Font License 1.1. Layout kit: tasteskill, MIT.</p></details>
+        </div>
+        <figure class="chain span-6 start-7" role="img" aria-label="The evidence chain: the paper's plan, the McCatch baseline on HTTP, the sealed simulator run and AMENDMENT-2, the second implementation, the clean rerun, and what is unrun.">
+            <ol class="chain__steps" aria-hidden="true">
+              <li><b>Proposed</b><span>FraudGuess Sec. 3.3: a detector for the marking step</span></li>
+              <li><b>Actual local execution</b><span>McCatch on 222,027 HTTP points, 240 sealed replicates, then 405 in <span class="nw">AMENDMENT-2</span></span></li>
+              <li><b>Separately implemented local validation</b><span>40 of 40 and 27 of 27 checks; 12 of 12 and 16 of 16 corruptions rejected</span></li>
+              <li><b>Clean rerun</b><span>5,580 miss fields, then 405 of 405 score vectors; 0 differences</span></li>
+              <li><b>Unrun</b><span>Gen2Out, bursts inside honest histories, real transaction data</span></li>
+            </ol>
+          </figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Compare the detectors on a saved case</h2>
+        <p>Seven planted cells, two budgets, and an export the bundled checker accepts.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#bench">Compare the detectors<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>FraudGuess study</a>
+          <p class="footer__lede">A reproduction of McCatch and a simulator test of the detectors FraudGuess plans to use.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Paper</h3><ul><li><a href="#paper">The plan</a></li><li><a href="#reproduction">Reproduction</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Study</h3><ul><li><a href="#flip">Flip point</a></li><li><a href="#bench">Case bench</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Notes</h3><ul><li><a href="#limits">Limits</a></li><li><a href="#top">Top of page</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <p>Study and website by Harsh Kashyap.</p>
+        <p>An independent study of FraudGuess (Cordeiro, Lee, Faloutsos); not affiliated with or endorsed by its authors.</p>
+      </div>
+    </div>
+  </div>
+<p><a href="%BASE_URL%source/">Download the source and saved evidence</a></p>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

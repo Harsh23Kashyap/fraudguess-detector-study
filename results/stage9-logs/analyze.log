@@ -1,0 +1,15 @@
+{
+ "definition": "iforest minus mccatch miss rate at top 1000, MG-t, size 40, jitter 0, group 20",
+ "replicates": 30,
+ "planted_cards": 600,
+ "iforest_rate": 1.0,
+ "mccatch_rate": 0.07333333333333333,
+ "difference": 0.9266666666666666,
+ "cluster_boot_95": [
+  0.8783333333333333,
+  0.9666666666666667
+ ],
+ "margin": 0.1,
+ "replicate_seed_pairs_differing": 150,
+ "verdict": "iforest misses more (interval above the margin)"
+}

@@ -1,0 +1,332 @@
+{
+ "validator": "validate/validate_amendment2.py",
+ "run": "a2run2",
+ "amendment": "AMENDMENT-2.md",
+ "independence": "imports numpy only; no module from src/ or scripts/ and no toolkit module",
+ "inputs": {
+  "results/amendment2/a2run2/plan.json": "7d87d21c7773fd8117fc62e8405017d5b11a3624e7772cb338de07295cd2c7b8",
+  "results/amendment2/a2run2/progress.jsonl": "466427f3d1dc6a36c55ca3645e4f98e0c789819c7816e52dc36e00c875268472",
+  "results/amendment2/a2run2/analysis.json": "89f0ed649fbd55a3e2f4dbf283e28677fa43485902ea543aaa930d18acb5b3bf",
+  "results/freeze-amendment2.json": "238bbd0723be3e16fb2335aaf0eb6fa469fd2e5e1295ad7945275309e87d5ac6",
+  "results/extension/eval1/progress.jsonl": "c2b906ff7425a7b85f95753b0dd8164dd8cb90e0c332c4a9fab50736a8b63272",
+  "results/amendment2/a2run2/scores/*.npz (sha256 of the sorted per-file hashes)": "5702b0cbd411625eb3cce572e66f59582b1d58f819694aa7dbe7985e7ae4b6b9"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: every file in freeze-amendment2.json has its sealed sha256",
+   "ok": true,
+   "detail": "10 files"
+  },
+  {
+   "name": "cohort: 405 replicates, a2 ids 0..404 each once",
+   "ok": true,
+   "detail": "405 records, 405 distinct"
+  },
+  {
+   "name": "cohort: 21 sweep cells exactly as AMENDMENT-2, 15 replicates each with cell_rep 0..14",
+   "ok": true,
+   "detail": "21 cells, 315 sweep records"
+  },
+  {
+   "name": "cohort: 90 re-scored eval1 replicates (30, 15, 15, 15, 15); the jitter pair uses the same eval1 replicates",
+   "ok": true,
+   "detail": "{'primary': 30, 'mg_dollar': 15, 'small_dollar': 15, 'mgt_j10': 15, 'mgt_j10_seeds_j0': 15}"
+  },
+  {
+   "name": "cohort: no eval1 replicate appears twice inside one re-scored cell",
+   "ok": true,
+   "detail": "90 rows"
+  },
+  {
+   "name": "identities: 20,020 cards, 20 planted, honest kinds + planted = cards, budgets = round(f x cards), batch kind present iff its share > 0",
+   "ok": true,
+   "detail": "405 records"
+  },
+  {
+   "name": "pairing: replicates with the same mix and index share the background (honest kind counts and transaction count equal)",
+   "ok": true,
+   "detail": "150 pairs checked, mismatches []"
+  },
+  {
+   "name": "mccatch: one ok receipt per replicate",
+   "ok": true,
+   "detail": "405 receipts"
+  },
+  {
+   "name": "mccatch: sha256 of every stored score vector equals its receipt",
+   "ok": true,
+   "detail": "405 vectors"
+  },
+  {
+   "name": "mccatch: planted ranks (strictly greater, at least as high) and distinct-score counts recomputed from scores",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "mccatch: exact fewest and most misses at all 8 budgets recomputed from scores",
+   "ok": true,
+   "detail": "3240 cells"
+  },
+  {
+   "name": "mccatch: 20 tie-break draws per budget lie inside the exact bounds and average to draw_mean",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "mccatch: honest cards in the stable top k = k minus planted cards there",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "other scorers: seed-0 exact tie bounds recomputed from stored planted ranks",
+   "ok": true,
+   "detail": "13560 cells"
+  },
+  {
+   "name": "other scorers: every seed's tie-draw mean lies inside its bounds; stored draws average to it",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "re-scoring: sealed miss fields and McCatch score hashes equal eval1",
+   "ok": true,
+   "detail": "870 of 870 fields, 75 of 75 hashes, bad []"
+  },
+  {
+   "name": "re-scoring: analysis.json rescore_checks equal the recount",
+   "ok": true,
+   "detail": "{'replicates': 75, 'mccatch_hash_equal': 75, 'sealed_miss_fields': 870, 'sealed_miss_fields_equal': 870}"
+  },
+  {
+   "name": "analysis: 21 sweep cells, the same cells as the cohort",
+   "ok": true,
+   "detail": "21"
+  },
+  {
+   "name": "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "contrasts: paired difference and differing replicate-seed pairs recomputed (exact)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "verdicts: the registered rule reproduces every verdict, on the stored and on the recomputed interval",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "cluster intervals: independent 10,000-resample recomputation within 0.02 or inside the recomputed 1.5-3.5 / 96.5-98.5 percentile band",
+   "ok": true,
+   "detail": "max gap 0.0667; []"
+  },
+  {
+   "name": "flip rules: levels, verdicts and first flip recomputed for 3 axes x 8 budgets",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "PRIMARY: MG-t flip-point rule at the 1% budget (200 of 20,020) along batch share recomputed",
+   "ok": true,
+   "detail": "verdicts ['iforest misses more', 'tie', 'tie', 'tie', 'tie'], flip [0.0, 0.01]"
+  },
+  {
+   "name": "jitter: paired j minus 0 differences on the same backgrounds and on the same eval1 replicates recomputed (exact)",
+   "ok": true,
+   "detail": "8 sweep contrasts + re-scored pair"
+  },
+  {
+   "name": "seal time precedes the run start (plan.json)",
+   "ok": true,
+   "detail": "sealed 2026-12-15T06:44:40+0530, run started 2026-12-15T08:00:15+0530"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap a planted and an honest McCatch score",
+   "rejected": true,
+   "failed_checks": [
+    "mccatch: sha256 of every stored score vector equals its receipt",
+    "mccatch: planted ranks (strictly greater, at least as high) and distinct-score counts recomputed from scores",
+    "mccatch: exact fewest and most misses at all 8 budgets recomputed from scores"
+   ]
+  },
+  {
+   "name": "reorder: swap the cell_rep of two replicates across cells",
+   "rejected": true,
+   "failed_checks": [
+    "cohort: 21 sweep cells exactly as AMENDMENT-2, 15 replicates each with cell_rep 0..14",
+    "pairing: replicates with the same mix and index share the background (honest kind counts and transaction count equal)"
+   ]
+  },
+  {
+   "name": "score change: one planted McCatch score raised",
+   "rejected": true,
+   "failed_checks": [
+    "mccatch: sha256 of every stored score vector equals its receipt",
+    "mccatch: planted ranks (strictly greater, at least as high) and distinct-score counts recomputed from scores"
+   ]
+  },
+  {
+   "name": "score change: one McCatch tie-draw mean lowered by 3",
+   "rejected": true,
+   "failed_checks": [
+    "mccatch: 20 tie-break draws per budget lie inside the exact bounds and average to draw_mean",
+    "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)",
+    "contrasts: paired difference and differing replicate-seed pairs recomputed (exact)"
+   ]
+  },
+  {
+   "name": "score change: one Isolation Forest seed's misses set to 0",
+   "rejected": true,
+   "failed_checks": [
+    "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)",
+    "contrasts: paired difference and differing replicate-seed pairs recomputed (exact)",
+    "jitter: paired j minus 0 differences on the same backgrounds and on the same eval1 replicates recomputed (exact)"
+   ]
+  },
+  {
+   "name": "membership change: replicate moved from 5% to 10% look-alike share",
+   "rejected": true,
+   "failed_checks": [
+    "cohort: 21 sweep cells exactly as AMENDMENT-2, 15 replicates each with cell_rep 0..14",
+    "pairing: replicates with the same mix and index share the background (honest kind counts and transaction count equal)",
+    "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)"
+   ]
+  },
+  {
+   "name": "membership change: one replicate dropped",
+   "rejected": true,
+   "failed_checks": [
+    "cohort: 405 replicates, a2 ids 0..404 each once",
+    "cohort: 21 sweep cells exactly as AMENDMENT-2, 15 replicates each with cell_rep 0..14",
+    "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)"
+   ]
+  },
+  {
+   "name": "membership change: one replicate duplicated",
+   "rejected": true,
+   "failed_checks": [
+    "cohort: 405 replicates, a2 ids 0..404 each once",
+    "cohort: 21 sweep cells exactly as AMENDMENT-2, 15 replicates each with cell_rep 0..14",
+    "rates: misses, rate, tie bounds and Wilson interval recomputed for every cell, scorer and budget (exact)"
+   ]
+  },
+  {
+   "name": "label flip: one planted card swapped for an honest card",
+   "rejected": true,
+   "failed_checks": [
+    "mccatch: planted ranks (strictly greater, at least as high) and distinct-score counts recomputed from scores"
+   ]
+  },
+  {
+   "name": "label flip: a verdict in analysis.json changed",
+   "rejected": true,
+   "failed_checks": [
+    "verdicts: the registered rule reproduces every verdict, on the stored and on the recomputed interval",
+    "flip rules: levels, verdicts and first flip recomputed for 3 axes x 8 budgets",
+    "PRIMARY: MG-t flip-point rule at the 1% budget (200 of 20,020) along batch share recomputed"
+   ]
+  },
+  {
+   "name": "primary endpoint: flip point moved",
+   "rejected": true,
+   "failed_checks": [
+    "PRIMARY: MG-t flip-point rule at the 1% budget (200 of 20,020) along batch share recomputed"
+   ]
+  },
+  {
+   "name": "hash: receipt hash replaced",
+   "rejected": true,
+   "failed_checks": [
+    "mccatch: sha256 of every stored score vector equals its receipt",
+    "re-scoring: sealed miss fields and McCatch score hashes equal eval1",
+    "re-scoring: analysis.json rescore_checks equal the recount"
+   ]
+  },
+  {
+   "name": "hash: AMENDMENT-2.md edited after the seal",
+   "rejected": true,
+   "failed_checks": [
+    "seal: every file in freeze-amendment2.json has its sealed sha256"
+   ]
+  },
+  {
+   "name": "identity: honest kind counts off by one",
+   "rejected": true,
+   "failed_checks": [
+    "identities: 20,020 cards, 20 planted, honest kinds + planted = cards, budgets = round(f x cards), batch kind present iff its share > 0"
+   ]
+  },
+  {
+   "name": "interval: a reported cluster interval narrowed by 0.05 (bootstrap on)",
+   "rejected": true,
+   "failed_checks": [
+    "cluster intervals: independent 10,000-resample recomputation within 0.02 or inside the recomputed 1.5-3.5 / 96.5-98.5 percentile band"
+   ]
+  },
+  {
+   "name": "re-scoring: a sealed eval1 miss field changed",
+   "rejected": true,
+   "failed_checks": [
+    "re-scoring: sealed miss fields and McCatch score hashes equal eval1",
+    "re-scoring: analysis.json rescore_checks equal the recount"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": {
+   "levels": [
+    0.0,
+    0.01,
+    0.02,
+    0.05,
+    0.1
+   ],
+   "verdicts": [
+    "iforest misses more",
+    "tie",
+    "tie",
+    "tie",
+    "tie"
+   ],
+   "flip_between": [
+    0.0,
+    0.01
+   ],
+   "from": "iforest misses more",
+   "to": "tie",
+   "difference_by_share": [
+    0.7983333333333333,
+    0.0075,
+    0.004666666666666591,
+    0.007000000000000076,
+    0.004333333333333371
+   ],
+   "mccatch_rate_by_share": [
+    0.20166666666666666,
+    0.9925,
+    0.9953333333333334,
+    0.9929999999999999,
+    0.9956666666666666
+   ],
+   "iforest_rate_by_share": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "definition": "verdict of Isolation Forest minus McCatch miss rate at the 1% budget along MG-t look-alike (batch) share, first adjacent change"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 424242,
+  "tolerance": 0.02,
+  "note": "independent resampling stream; the producer's seed 11,000,000 stream is not reused"
+ }
+}

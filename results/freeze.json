@@ -1,0 +1,19 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-09T02:37:34+0530",
+ "files": {
+  "PROTOCOL.md": "8d4f2ce1f065913c1b58719641e2ec4bbc28a329d643e3e4fab1f3c8b4b09362",
+  "environment/jars.lock.txt": "6b5155bf882c63ab638ba4fedbc02271687dd24ea81bd4305bd6b9d64e41847c",
+  "environment/pyproject.toml": "99fd4890bf999f898a92321b2e12f5d73cce1f9564e7c150b55da7c77d87af35",
+  "environment/uv.lock": "fcc5fa161b6a17fef4f22a5f409022e428393a42268570ecf4b8af3e4366d44e",
+  "private/third_party/mccatch-raw/code/vectorial/mccatch/src/main/java/elki/outlier/distance/CSJ.java": "359cb1d1c414f00755eda31e45258c0a01df55b41a4a955fa64f39a16ae59c9a",
+  "private/third_party/mccatch-raw/code/vectorial/mccatch/src/main/java/elki/outlier/distance/McCatch.java": "544799bbcbb3287330512c0d1d7e5926e710b677895a1f00bab3299c8d6bdc8a",
+  "private/third_party/mccatch-raw/code/vectorial/mccatch/src/main/java/elki/outlier/distance/NCSJ.java": "df505b42cbd983a670116329c153befe93bc0023bde8ec3cd5d810d23dc845af",
+  "private/third_party/mccatch-raw/code/vectorial/mccatch/src/main/java/elki/outlier/distance/RStarTreeIndex2.java": "697a5967ce121d0f0c5ab18ac3622a81a83585a0c4006b938e175128ee9e923e",
+  "scripts/analyze_extension.py": "b75499dfba056a3325d0a4e7f399d6d13782c9e6281a741e1d950dfb487014e3",
+  "scripts/run_extension.py": "fab01e36049a298d6298a2a546fa5da0fa16dd0844accb1a71249926335893d7",
+  "src/fgsim.py": "e2c2519d6251c3a25f73ecc82d1633aca8ee5293878be4af2d09ce9e373b0d98",
+  "tests/test_fgsim.py": "b3db512bb49325ea29e7ac81c4b8352f2680060579fe2cb2bb787271b63e37c1",
+  "tests/test_runners.py": "fc7bd56ff2f55c3ef9feac45cf26b41c5706aacbe4aebbe34c962ec43cae9487"
+ }
+}

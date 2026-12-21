@@ -1,0 +1,7 @@
+# Structural numbers on the page that are not results: the arXiv identifier, the venue year, the font licence version,
+# and the section number inside the paper's own quote.
+2509.15493
+2509
+2024
+1.1
+2
