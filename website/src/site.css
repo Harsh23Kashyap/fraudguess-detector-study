@@ -268,3 +268,9 @@ main > .hero.hero--collage > .wrap, main > .hero.hero--collage > .wrap > .hero__
   .hero--collage .hero__art { padding: 16px; }
   .hero__art .lw__body { padding: 16px; }
 }
+
+/* Keep short desktop windows from pushing controls into the next section. */
+@media (min-width: 1024px) {
+  main > #bench { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+  main > #bench > .wrap { height: auto; }
+}
