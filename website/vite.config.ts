@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
 
 // SITE_BASE is the path the host serves the site under; SITE_URL is the absolute production address for og:image and
 // canonical (proposed, not reserved: see deployment/DEPLOYMENT_HANDOFF.md). Both are set at build time.
@@ -7,6 +8,23 @@ const siteUrl = (process.env.SITE_URL ?? "https://fraudguess-detector-study.page
 export default defineConfig({
   base: process.env.SITE_BASE ?? "/",
   plugins: [
+    {
+      name: "saved-hero-ledgers",
+      transformIndexHtml(html) {
+        const data = JSON.parse(readFileSync(new URL("./public/data.json", import.meta.url), "utf8"));
+        return html.replace(/(<div class="lw__grid" data-ledger="(iforest|mccatch)">)<\/div>/g, (_match: string, opening: string, detector: string) => {
+          const rows = data.cases[0].per_replicate.map((row: { planted: number; [key: string]: number }) => {
+            const planted = row.planted;
+            const missed = Math.round(row[`${detector}_miss1000`]);
+            if (!Number.isInteger(planted) || planted <= 0 || !Number.isFinite(missed) || missed < 0 || missed > planted) {
+              throw new Error("Invalid saved hero ledger row");
+            }
+            return `<span class="lr" style="--m: ${missed}; --n: ${planted}"></span>`;
+          }).join("");
+          return opening + rows + "</div>";
+        });
+      },
+    },
     { name: "private-crawl-policy", generateBundle() { this.emitFile({type: "asset", fileName: "robots.txt", source: "User-agent: *\nDisallow: /\n"}); } },
     { name: "site-url", transformIndexHtml: (html) => html.replaceAll("__SITE_URL__", siteUrl) },
     {
