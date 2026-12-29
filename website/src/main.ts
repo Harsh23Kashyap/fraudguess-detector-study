@@ -44,7 +44,7 @@ async function start(): Promise<void> {
     status.textContent = "";
     errorBox.hidden = false;
     const flip = document.querySelector<HTMLElement>("#flip-readout");
-    if (flip) flip.textContent = "The saved results could not be loaded, so the chart is empty. Use Retry in the case bench below.";
+    if (flip) flip.textContent = "The chart could not load the saved results. Use Retry in the case comparison below.";
   }
 }
 

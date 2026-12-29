@@ -66,7 +66,7 @@ html:root {
   <section class="hero hero--collage" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero-notice">Question: how many planted fraud cards does each planned detector miss?</p>
+        <p class="hero-notice">How many planted fraud cards does each planned detector miss?</p>
         <h1 id="hero-h">FraudGuess: which bursts do detectors miss?</h1>
         <p class="hero__lead">In our simulator, Isolation Forest missed 600 of 600 planted MG-t cards at top 1000 (about 5% of cards) and McCatch 44. With 1% honest batch payers, McCatch missed nearly all too.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#bench">Compare the detectors<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#paper">Read the paper's plan</a></div>
@@ -90,7 +90,7 @@ html:root {
 
   <section class="section" id="paper" style="--hm: 2" aria-labelledby="paper-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="paper-h">What FraudGuess does by hand. <span class="muted">Sec. 3.3 plans a detector for one step.</span></h2></div>
+      <div class="section-head"><h2 id="paper-h">The marking step in FraudGuess. <span class="muted">Sec. 3.3 plans a detector for one step.</span></h2></div>
       <div class="grid grid--top fill">
         <div class="span-5 stack-4 measure">
           <p>FraudGuess (Cordeiro, Lee and Faloutsos) turns each card's transactions into four features and plots them as heatmaps. An analyst marks the cards that sit apart, and a human labels each marked group as a new fraud type (Algorithm 1, line 6).</p>
@@ -140,7 +140,7 @@ html:root {
           <div class="flipc__plot" data-flip-chart role="img" aria-label="Miss rate on planted MG-t cards by share of honest batch payers at a 1% budget: McCatch 0.202 with none and 0.993 with 1%; Isolation Forest 1.000 at every share."></div>
         </figure>
         <article class="card card--open rule span-6 start-7">
-          <h3>Flip-point rule for real card data</h3>
+          <h3>A simulator result to check on real card data</h3>
           <p>Count the honest cards in the MG-t corner of the transactions vs distinct-gaps heatmap. In our simulator, a share of 1% was enough for McCatch to lose MG-t at every budget from 0.1% to 5%.</p>
           <p>The verdict, Isolation Forest minus McCatch, goes from "Isolation Forest misses more" (0.798, 95% 0.705 to 0.885) to a tie at 1%, 2%, 5% and 10%. The tie is both detectors missing nearly every planted card.</p>
           <p class="flipc__readout rule__now t-small" id="flip-readout" aria-live="polite"></p>
@@ -171,7 +171,7 @@ html:root {
 
   <section class="section" id="bench" style="--hm: 2" aria-labelledby="bench-h">
     <div class="wrap">
-        <div class="section-head"><h2 id="bench-h">Case bench: one planted cell, two detectors</h2><p class="measure">Pick a planted cell from the sealed run and a budget (top 1000 is about 5% of the 20,020 cards), compare two detectors, then download the record. Every number comes from the validated run record.</p></div>
+        <div class="section-head"><h2 id="bench-h">Compare detectors on a saved case</h2><p class="measure">Pick a planted cell from the sealed run and a budget (top 1000 is about 5% of the 20,020 cards), compare two detectors, then download the record. Every number comes from the validated run record.</p></div>
         <p id="status" class="bench__status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
         <div id="error" class="bench__error" hidden>
           <p>The saved results could not be loaded. Check the connection and try again.</p>
@@ -187,12 +187,12 @@ html:root {
 
   <section class="section ground-surface" id="limits" style="--hm: 2" aria-labelledby="limits-h">
     <div class="wrap">
-        <div class="section-head"><h2 id="limits-h">What this FraudGuess study replicated and extended</h2></div>
+        <div class="section-head"><h2 id="limits-h">Reproduction and simulator experiments</h2></div>
         <div class="grid grid--top">
           <div class="span-6 disclosures">
-            <details open><summary>What we replicated</summary><p>The authors' McCatch on all 222,027 points of the released HTTP file: AUROC 0.95978 against the paper's 0.96, and a 29-member microcluster of labelled attacks where the paper's text says 30.</p></details>
-            <details open><summary>What we extended and measured</summary><p>FraudGuess's four features on our simulator, with the paper's three burst shapes planted. We counted planted cards left outside the top 100 and top 1000 alerts of Isolation Forest, McCatch, ECOD and a region rule. <span class="nw">AMENDMENT-2</span> then swept look-alike share, positive-gap jitter and budgets from 0.1% to 5% of the cohort over 405 replicates.</p></details>
-            <details open><summary>What the bench does</summary><p>It reads the validated run record, compares two detectors on one planted cell replicate by replicate and downloads a JSON record with the data hash and claim ids. The bundled checker recomputes every number in it.</p></details>
+            <details open><summary>McCatch reproduction</summary><p>The authors' McCatch on all 222,027 points of the released HTTP file: AUROC 0.95978 against the paper's 0.96, and a 29-member microcluster of labelled attacks where the paper's text says 30.</p></details>
+            <details open><summary>FraudGuess simulator experiments</summary><p>FraudGuess's four features on our simulator, with the paper's three burst shapes planted. We counted planted cards left outside the top 100 and top 1000 alerts of Isolation Forest, McCatch, ECOD and a region rule. <span class="nw">AMENDMENT-2</span> then swept look-alike share, positive-gap jitter and budgets from 0.1% to 5% of the cohort over 405 replicates.</p></details>
+            <details open><summary>Inspect and export a comparison</summary><p>It reads the validated run record, compares two detectors on one planted cell replicate by replicate and downloads a JSON record with the data hash and claim ids. The bundled checker recomputes every number in it.</p></details>
           </div>
           <dl class="rows rows--spec checks span-6 start-7">
           <div class="rows__row"><dt>Second implementation, sealed run</dt><dd>40 of 40 checks</dd></div>
@@ -208,10 +208,10 @@ html:root {
 
   <section class="section ground-surface" id="checks" style="--hm: 2" aria-labelledby="checks-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="checks-h">Limits, checks and sources of the FraudGuess study</h2></div>
+      <div class="section-head"><h2 id="checks-h">Limitations, validation and sources</h2></div>
       <div class="grid grid--top">
         <div class="span-6 disclosures">
-          <details open><summary>Limits</summary><p>Every number here comes from our simulator: 20,000 honest cards over 30 days with a card mix we chose, not the institution's data. The batch payer is our own guess at an MG-t look-alike. The region rule knows the three regions by construction. Gen2Out, the second detector the paper names, was not run: it was outside both sealed designs and did not fit the time box.</p></details>
+          <details open><summary>Limits</summary><p>The burst-detector comparisons use our simulator: 20,000 honest cards over 30 days with a card mix we chose, not the institution's data. The batch payer is our own guess at an MG-t look-alike. The region rule knows the three regions by construction. Gen2Out, the second detector the paper names, was not run: it was outside both sealed designs and did not fit the time box.</p></details>
           <details open><summary>Intervals</summary><p>Cards inside one replicate are clustered, so read the cluster bootstrap over replicates: 0.878 to 0.967 with 2,000 resamples as sealed, 0.880 to 0.967 with 10,000. McCatch ties many cards at the cutoff, so its rate is a range over tie-breaks: 0.053 to 0.138 on the primary. The per-card Wilson intervals on the bench are narrower.</p></details>
           <details open><summary>Sources and licences</summary><p>FraudGuess: Cordeiro, Lee, Faloutsos, arXiv 2509.15493v2. McCatch: Cordeiro, Faloutsos and others, ICDE 2024; its repository has no licence file, so its code stays out of this site. Fonts: Fraunces and Figtree, SIL Open Font License 1.1. Layout kit: tasteskill, MIT.</p></details>
         </div>
