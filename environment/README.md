@@ -1,13 +1,14 @@
 # Environment setup on a fresh machine
 
-Needs: macOS or Linux, uv, a JDK 11 or newer (javac and java), curl, about 200 MB of disk.
+The website build does not need Java or McCatch. The following setup describes the original detector runs: macOS or Linux, uv, a JDK 11 or newer (javac and java) and curl. Disk requirements depend on the inputs and number of retained runs.
+
+The historical runners compute `<research root>` as two directories above the package. Keep a separate execution copy in a layout such as `<research root>/packages/study-284/`, with jars at `<research root>/cache/jars/`. This standalone repository supplies the Python hash/receipt helper in `vendor/`, not the full original toolkit CLI.
 
 1. Python environment (pinned by `uv.lock`):
 
    ```
-   cd environment
-   uv sync --frozen
-   .venv/bin/python -c "import numpy, sklearn, pyod; print(numpy.__version__, sklearn.__version__, pyod.__version__)"
+   uv sync --project environment --frozen
+   environment/.venv/bin/python -c "import numpy, sklearn, pyod; print(numpy.__version__, sklearn.__version__, pyod.__version__)"
    ```
 
    Expected: `2.2.6 1.6.1 2.0.5`.
@@ -27,6 +28,14 @@ Needs: macOS or Linux, uv, a JDK 11 or newer (javac and java), curl, about 200 M
      -d private/build/mccatch/classes private/third_party/mccatch-raw/code/vectorial/mccatch/src/main/java/elki/outlier/distance/*.java
    ```
 
-4. Tests: `environment/.venv/bin/python -m pytest tests -q`.
+4. From the package root, tests use the bundled helper:
+
+   ```sh
+   PYTHONPATH=vendor environment/.venv/bin/python -m pytest tests -q
+   ```
+
+   The full suite generates small synthetic examples and invokes bootstrap helpers. The publication review’s ten deterministic tests are listed in `tests/README.md`; they do not establish a new full-suite or detector-rerun pass.
+
+The HTTP baseline separately reads `private/third_party/mccatch-raw/datasets/vectorial/benchmark/http_preprocessed.csv`; it is not shipped. The original seals also name unshipped McCatch Java files, and publication copies normalize paths in some historical records. A standalone hash check cannot establish the exact original execution environment. See `SOURCE_RELEASE_NOTES.md`.
 
 The runners in `scripts/` find the jars and classes at these paths; they never download anything.

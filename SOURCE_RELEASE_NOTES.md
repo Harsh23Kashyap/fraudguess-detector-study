@@ -15,3 +15,7 @@ Shortened headings and loading guidance. Clarified that the real-card-data diagn
 ## Batch-mixture clarification
 
 The website and a notice above the retained FINDINGS.md body clarify that batch percentages are sampling probabilities among honest cards. The nominal 1% setting produced 174–225 batch payers across the saved replicates, rather than exactly 200 each. PUBLICATION_CLARIFICATIONS.md and publication/mixture-check.json explain the correction and provenance. The stored rates, verdicts, data, claims and scientific code are unchanged. No simulator, detector or statistical resampling was run. The website also separates its two alert-budget comparisons and removes an obsolete design comment.
+
+## Standalone documentation review
+
+The root, environment, tests, scripts and website guides now distinguish the standalone release from the original shared research tree. The bundled helper supports hash/receipt imports; it does not provide the original toolkit CLI or scheduler. The HTTP baseline’s missing input and lack of a seal check are explicit. Ten deterministic existing tests pass in the reviewer’s current environment; the full suite and frozen environment were not rerun. The root overview now uses the same sampled-mixture and budget qualifications as the website. Historical scripts, claims, data, seals and application assets remain unchanged.

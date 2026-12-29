@@ -1,6 +1,8 @@
 # scripts
 
-Runners and analyses for the study. Each runner checks the seal in `results/freeze.json` and refuses to overwrite an existing run folder.
+Historical runners and analyses for the study. `run_extension.py` checks `results/freeze.json`; `run_amendment2.py` checks both seals and supports resuming a run. `run_baseline_http.py` refuses an existing output folder but does not check a protocol seal.
+
+These scripts expect the original shared folder layout and unshipped detector inputs. From a standalone checkout, use `PYTHONPATH=vendor` for the bundled hash/receipt helper. The full `prt` CLI and heavy-job scheduler are not included. See `environment/README.md` before running anything; analysis scripts can perform bootstrap resampling and are not website-build steps.
 
 - `run_baseline_http.py <run>`: the authors' McCatch on the released HTTP file (needs the McCatch build described in `environment/README.md`); writes `results/baseline/<run>/`.
 - `run_extension.py <run> --workers 4`: the sealed planted-burst study, 240 replicates; writes `results/extension/<run>/`.

@@ -1,4 +1,4 @@
-# Planted fraud bursts: when the outlier detectors planned for FraudGuess stop catching them
+# Planted fraud bursts in FraudGuess’s feature space
 
 FraudGuess (Cordeiro, Lee, Faloutsos, arXiv 2509.15493v2) finds new fraud types by plotting four per-card features as heatmaps; an analyst marks the suspicious cards by hand. Its Sec. 3.3 says the authors plan to hand that marking step to outlier detectors "like Isolation Forest, Gen2Out, etc."; a human still labels the marked groups (Algorithm 1, line 6). FraudGuess releases no code or data. This study rebuilds the four features on simulated transactions, plants the paper's three burst shapes (MG-t, MG-$, Small-$) and counts how many planted cards each detector leaves outside its alert budget, with and without honest cards that look like the bursts.
 
@@ -13,10 +13,10 @@ Budgets are fractions of a 20,020-card cohort (20,000 honest cards plus 20 plant
 The flip-point rule (AMENDMENT-2, 1% budget = 200 of 20,020 cards, MG-t cards with 40 transactions and 5 s gaps in groups of 20, 15 replicates and 300 planted cards per share):
 
 - With no honest batch payers, McCatch missed 0.202 of the MG-t cards (cluster bootstrap 95% 0.115 to 0.295) and Isolation Forest 1.000. Difference 0.798 (95% 0.705 to 0.885): Isolation Forest misses more.
-- With batch payers at 1% of the cohort (an automated payer whose gaps inside a session are one fixed period of 5 to 600 s; our assumption for an MG-t look-alike), McCatch missed 0.993 (95% 0.984 to 1.000). At 1%, 2%, 5% and 10% the verdict is a tie in which both detectors miss nearly every planted card.
-- The flip falls between 0% and 1% batch share at every budget from 0.1% to 5%. The quantity to check on real data is the share of honest cards in the MG-t corner of the transactions vs distinct-gaps heatmap.
+- At the nominal 1% batch-payer mixture among the 20,000 honest cards (our MG-t look-alike, with near-regular sessions and a 5–600 s base period), McCatch missed 0.993 (95% 0.984 to 1.000). At 1%, 2%, 5% and 10% the verdict is a tie in which both detectors miss nearly every planted card.
+- The first verdict change on the tested grid lies between the 0% and 1% batch-mixture settings at every alert budget from 0.1% to 5%. The grid does not locate an exact threshold. At the 5% alert budget, the 1% and 2% mixture settings are inconclusive rather than ties. The quantity to check on real data is the share of honest cards in the MG-t corner of the transactions vs distinct-gaps heatmap.
 
-The first sealed design (PROTOCOL.md, 30 replicates, 600 planted MG-t cards, top 1000 alerts, no look-alikes):
+The first locally hash-sealed design (PROTOCOL.md, 30 replicates, 600 planted MG-t cards, top 1000 alerts, no look-alikes):
 
 - Isolation Forest missed 600 of 600; McCatch missed 44 of 600. Difference 0.927, paired cluster bootstrap 95% 0.878 to 0.967. McCatch gives only 11 to 13 distinct scores per replicate; over every tie-break at the cutoff its miss rate lies between 0.053 and 0.138, so the verdict holds.
 - Controls on the same cards: ECOD missed 600 of 600; a region rule that is handed the paper's three regions missed 0 of 600 (a separability check, not a contender); Isolation Forest with two diagonal-offset features missed 0.107 (95% 0.065 to 0.156), which shows the offsets carry the information it lacks, not why.
@@ -33,34 +33,41 @@ Every number above comes from our simulator: 20,000 honest cards over 30 days wi
 - Checked: second implementations in `validate/` that import none of the study code. For the first design: 40 of 40 checks, 12 of 12 planted corruptions rejected, and a clean rerun that matched all 5,580 miss fields and 240 of 240 McCatch score vectors. For AMENDMENT-2: 27 of 27 checks, 16 of 16 planted corruptions rejected, and a clean rerun in a fresh environment that matched 405 of 405 McCatch score vectors and every compared field, with 0 differences.
 - Website: `website/` is a static page with the flip chart across budgets and a comparison where a reader picks a burst cell, a budget and two detectors and compares their misses replicate by replicate, with an export that `website/tools/check_export.py` recomputes. Label: locally QA checked.
 
-## How to run
+## Build the website and inspect a downloaded comparison
 
-Setup details are in `environment/README.md` (uv, a JDK 11 or newer, the pinned ELKI jars and the McCatch source, which is not shipped here because it has no licence file).
+From the repository root:
 
-```
-cd environment && uv sync --frozen && cd ..
-environment/.venv/bin/python -m pytest tests -q
-PYTHONPATH=../../toolkit python3 -B -m prt check-seal .
-environment/.venv/bin/python scripts/run_baseline_http.py <run-name>
-environment/.venv/bin/python scripts/run_extension.py <run-name> --workers 4
-environment/.venv/bin/python scripts/analyze_extension.py <run-name>
-environment/.venv/bin/python validate/validate_extension.py <run-name> <record-name>
-bash scripts/rerun_clean.sh <run-name>
-environment/.venv/bin/python scripts/run_amendment2.py <run-name> --workers 6
-environment/.venv/bin/python scripts/analyze_amendment2.py <run-name>
-environment/.venv/bin/python validate/validate_amendment2.py <run-name> <output.json>
-bash scripts/rerun_clean_a2.sh <run-name>
+```sh
+cd website
+npm ci
+SITE_URL=https://harsh-fraudguess-detector-study.dhruv249983.chatgpt.site/ npm run build
+npm run check
+npm run preview
 ```
 
-The runners refuse to overwrite an existing run folder, so pick a new run name. On an Apple M4 Pro the first design takes about 15 minutes with 4 workers, AMENDMENT-2 about 26 minutes with 6 workers, and the HTTP baseline about 140 s.
+Preview serves on 127.0.0.1. The build checks the saved-data projection before generating `website/dist/`. `SITE_BASE` defaults to `./`; `SITE_URL` supplies canonical and social-image addresses. Use the published address above rather than the unreserved configuration fallback.
 
-Site:
+Download a case record from the website, then check it from the repository root:
 
+```sh
+python3 website/tools/check_export.py /path/to/downloaded-case.json
 ```
-cd website && npm ci && npm run build && npm run check && npm run preview
+
+This checks counts and rates against saved progress records and compares interval fields with the saved analysis. It does not rerun detectors or independently recompute bootstrap intervals.
+
+## Reproduction prerequisites
+
+The original experiment used a multi-project tree with shared `toolkit/` and `cache/jars/` directories two levels above the package. This standalone release includes `vendor/prt/integrity.py` for imports. It does not include the full `prt` command-line tool or heavy-job scheduler, so `python3 -m prt check-seal` and `prt heavy` are not available here.
+
+For unit tests after setting up the Python dependencies:
+
+```sh
+PYTHONPATH=vendor environment/.venv/bin/python -m pytest tests -q
 ```
 
-`npm run preview` serves on 127.0.0.1 only. `SITE_BASE` sets the base path (default `./`) and `SITE_URL` the absolute address used for og:image and canonical links.
+That full suite includes generated synthetic examples and bootstrap helpers. The latest publication review ran only ten deterministic feature, cohort, tie-bound, verdict and runner-guard tests; it did not rerun the full suite or the experiment.
+
+Reproducing detector outputs additionally requires the external McCatch source, Java jars and original folder layout described in `environment/README.md`. The HTTP baseline also needs its unshipped input file. Historical commands and rerun scripts remain in `scripts/`; they are research execution tools, not part of the website build. Keep saved results intact and use a separate execution copy with a new run name. Read `SOURCE_RELEASE_NOTES.md` for publication-path changes and historical hash limitations.
 
 ## Evidence labels
 
@@ -81,6 +88,6 @@ Our code and text are MIT (`LICENSE`). Data sources and dependency licences are 
 
 An independent study of FraudGuess (Cordeiro, Lee, Faloutsos); not affiliated with or endorsed by its authors, Carnegie Mellon University or the data provider.
 
-## Running the scripts from this repository
+## Reading the batch-mixture result
 
-The scripts import one helper module, prt.integrity (file hashes and run receipts), which is included in vendor/prt/. Run them from the repository root with PYTHONPATH=vendor, for example `PYTHONPATH=vendor python3 -B scripts/<script>.py`. Where a command above sets PYTHONPATH=../../toolkit, use PYTHONPATH=vendor instead.
+Batch percentages are sampling probabilities among honest cards, not fixed observed counts. The saved nominal 1% setting produced 174–225 batch payers per replicate. `PUBLICATION_CLARIFICATIONS.md` and `publication/mixture-check.json` document the source and correction; the historical findings and claim records are retained.
