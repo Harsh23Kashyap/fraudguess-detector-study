@@ -1,5 +1,9 @@
 # Planted fraud bursts in FraudGuess’s feature space
 
+[Open the website](https://harsh-fraudguess-detector-study.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/fraudguess-detector-study)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 FraudGuess (Cordeiro, Lee, Faloutsos, arXiv 2509.15493v2) finds new fraud types by plotting four per-card features as heatmaps; an analyst marks the suspicious cards by hand. Its Sec. 3.3 says the authors plan to hand that marking step to outlier detectors "like Isolation Forest, Gen2Out, etc."; a human still labels the marked groups (Algorithm 1, line 6). FraudGuess releases no code or data. This study rebuilds the four features on simulated transactions, plants the paper's three burst shapes (MG-t, MG-$, Small-$) and counts how many planted cards each detector leaves outside its alert budget, with and without honest cards that look like the bursts.
 
 ## Question
