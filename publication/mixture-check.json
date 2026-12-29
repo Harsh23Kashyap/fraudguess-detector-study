@@ -1,0 +1,79 @@
+{
+  "scope": "Deterministic clarification of the existing batch-mixture parameter;no simulator,detector or statistical resampling run.",
+  "source": "results/amendment2/a2run1/progress.jsonl",
+  "source_sha256": "785d726c73132d71a319e03cb1ed3fff253812c036887c115fadfaaab9b759f1",
+  "source_code": "src/fgsim_a2.py",
+  "source_code_sha256": "baf186d1ee8f2659a8b0666662cbfc58b13dd817639f2eda215658fbda3f3430",
+  "nominal_batch_probability": 0.01,
+  "honest_cards_per_replicate": 20000,
+  "planted_cards_per_replicate": 20,
+  "total_cards_per_replicate": 20020,
+  "replicates": [
+    {
+      "cell_rep": 0,
+      "batch_cards": 184
+    },
+    {
+      "cell_rep": 1,
+      "batch_cards": 214
+    },
+    {
+      "cell_rep": 2,
+      "batch_cards": 225
+    },
+    {
+      "cell_rep": 3,
+      "batch_cards": 207
+    },
+    {
+      "cell_rep": 4,
+      "batch_cards": 185
+    },
+    {
+      "cell_rep": 5,
+      "batch_cards": 202
+    },
+    {
+      "cell_rep": 6,
+      "batch_cards": 203
+    },
+    {
+      "cell_rep": 7,
+      "batch_cards": 190
+    },
+    {
+      "cell_rep": 8,
+      "batch_cards": 174
+    },
+    {
+      "cell_rep": 9,
+      "batch_cards": 197
+    },
+    {
+      "cell_rep": 10,
+      "batch_cards": 178
+    },
+    {
+      "cell_rep": 11,
+      "batch_cards": 206
+    },
+    {
+      "cell_rep": 12,
+      "batch_cards": 195
+    },
+    {
+      "cell_rep": 13,
+      "batch_cards": 209
+    },
+    {
+      "cell_rep": 14,
+      "batch_cards": 215
+    }
+  ],
+  "observed_batch_count_min": 174,
+  "observed_batch_count_max": 225,
+  "observed_batch_count_sum": 2984,
+  "observed_batch_count_mean": 198.93333333333334,
+  "original_findings_sha256": "132b85f510689b300c6bbef7b9a04a822ab921d61556c8e40587408a2b1b5e8e",
+  "interpretation": "The batch value is a sampling probability among honest cards,not a fixed realized count or a fraction imposed on the full cohort. Miss rates,budgets and verdicts are unchanged."
+}

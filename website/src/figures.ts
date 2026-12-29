@@ -154,15 +154,15 @@ export function renderFlip(data: StudyData, budget = "f0.01"): void {
       svg.appendChild(el("text", { x: low ? x(i) + off - 14 : x(i) + off + 12, y: low ? y(m.rate) + 6 : y(m.rate) + 28, class: "flipc__val", "text-anchor": low ? "end" : "middle" }, fmtRate(m.rate)));
     }
   });
-  svg.appendChild(el("text", { x: W - right + 24, y: H - 4, class: "flipc__axis", "text-anchor": "end" }, "honest batch payers, share of all cards"));
+  svg.appendChild(el("text", { x: W - right + 24, y: H - 4, class: "flipc__axis", "text-anchor": "end" }, "honest batch-payer mixture setting"));
   host.innerHTML = "";
   host.appendChild(svg);
 
   const first = cells[0].rates, second = cells[1].rates;
   const after = rule.verdicts.slice(1).map((v) => VERDICT[v] ?? v);
   const same = after.every((v) => v === after[0]);
-  readout.textContent = `Chosen budget ${budgetLabel(budget)} (${budgetCards(budget, a2.cohort_cards).toLocaleString("en-US")} of ${a2.cohort_cards.toLocaleString("en-US")} cards): McCatch missed ${fmtRate(first.mccatch[budget].rate)} with no batch payers and ${fmtRate(second.mccatch[budget].rate)} with ${shareLabel(cells[1].batch)}; Isolation Forest ${fmtRate(first.iforest[budget].rate)} and ${fmtRate(second.iforest[budget].rate)}. Verdict at 0%: ${VERDICT[rule.verdicts[0]] ?? rule.verdicts[0]}; from 1% to 10%: ${same ? after[0] : after.join(", ")}.`;
-  host.setAttribute("aria-label", `Miss rate on planted MG-t cards by share of honest batch payers at a ${budgetLabel(budget)} budget. ${readout.textContent}`);
+  readout.textContent = `Chosen budget ${budgetLabel(budget)} (${budgetCards(budget, a2.cohort_cards).toLocaleString("en-US")} of ${a2.cohort_cards.toLocaleString("en-US")} cards): McCatch’s miss rate was ${fmtRate(first.mccatch[budget].rate)} with no batch payers and ${fmtRate(second.mccatch[budget].rate)} with a ${shareLabel(cells[1].batch)} batch-payer mixture; Isolation Forest’s was ${fmtRate(first.iforest[budget].rate)} and ${fmtRate(second.iforest[budget].rate)}. Verdict at 0%: ${VERDICT[rule.verdicts[0]] ?? rule.verdicts[0]}; from 1% to 10%: ${same ? after[0] : after.map((text, i) => `${shareLabel(rule.levels[i + 1])}: ${text}`).join("; ")}.`;
+  host.setAttribute("aria-label", `Miss rate on planted MG-t cards by honest batch-payer mixture setting at a ${budgetLabel(budget)} budget. ${readout.textContent}`);
 
   if (!host.dataset.watch) {
     host.dataset.watch = "1";

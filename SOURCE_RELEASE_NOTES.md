@@ -11,3 +11,7 @@ The compact source ZIP omits only screenshots explicitly listed on the download 
 ## Website copy revision
 
 Shortened headings and loading guidance. Clarified that the real-card-data diagnostic comes from the simulator and still needs checking on real data. The simulator limitation applies to the burst-detector comparisons; the separate HTTP reproduction retains its own scope. Numerical claims, saved outputs and scientific inputs are unchanged. No new experiment or statistical analysis was run.
+
+## Batch-mixture clarification
+
+The website and a notice above the retained FINDINGS.md body clarify that batch percentages are sampling probabilities among honest cards. The nominal 1% setting produced 174–225 batch payers across the saved replicates, rather than exactly 200 each. PUBLICATION_CLARIFICATIONS.md and publication/mixture-check.json explain the correction and provenance. The stored rates, verdicts, data, claims and scientific code are unchanged. No simulator, detector or statistical resampling was run. The website also separates its two alert-budget comparisons and removes an obsolete design comment.
