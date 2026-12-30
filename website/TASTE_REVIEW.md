@@ -18,7 +18,7 @@ Waivers (2 of at most 5):
 - row-lines on `section#top .hero__art`: kept from the first delivery (the collage hero's window is cut by its frame by design).
 - hero-lines on `section.hero h1`: the h1 is final (44 characters) and sets in 3 lines at 1440; the check fills it to the collage hero's 48-character maxChars, and its own fix text allows a waiver when the h1 is final and fits.
 
-Warnings kept (27 on the last full PASS run), the ones that touch research-site needs: copy-footer-signoff (the required "Built by Harsh Kashyap with Claude Code assistance." line); copy-length and text-only on the limits sections (limits, intervals, sources and the evidence labels must sit beside the numbers they limit); copy-headings on "Flip-point rule for real card data" (it names the rule, which is the section's object); no-visual on `#flip` (the chart is SVG drawn from data, which the coverage count does not see as a picture); nav-labels and nav-current (four nav words for the page's halves); action-repeat (nav and hero buttons share the main action); section-gaps, section-air, one-section, row-lines, split-pair and container-edges WARNs at 820 to 390 on the bench and checks, left after the fail rounds.
+Warnings kept (27 on the last full PASS run), the ones that touch research-site needs: copy-footer-signoff (the former development credit line); copy-length and text-only on the limits sections (limits, intervals, sources and the evidence labels must sit beside the numbers they limit); copy-headings on "Flip-point rule for real card data" (it names the rule, which is the section's object); no-visual on `#flip` (the chart is SVG drawn from data, which the coverage count does not see as a picture); nav-labels and nav-current (four nav words for the page's halves); action-repeat (nav and hero buttons share the main action); section-gaps, section-air, one-section, row-lines, split-pair and container-edges WARNs at 820 to 390 on the bench and checks, left after the fail rounds.
 
 Shots read against GUIDE.md section 5 this round: shots/1440.png and 390.png tiles, the .site-verify contact sheet and the desktop-light, desktop-dark and mobile-light section shots of `#top`, `#flip`, `#cells` and `#checks`. Every claim sits under a heading that names its setting (flip point at a 1% budget, sealed primary at top 1000, MG-$ at top 1000 and at 1%, jitter at 1%, false alarms at top 100).
 
@@ -39,7 +39,7 @@ GATE: PASS
 
 ## Warnings kept, with the reason
 23 WARN, none blocking. The ones that touch research-site needs:
-- copy-footer-signoff: "Built by Harsh Kashyap with Claude Code assistance." is a required footer line in the package standard.
+- copy-footer-signoff: the former development credit was required by the historical package standard and has been omitted from this release.
 - copy-stat-strip ("40 of 40 / 33 of 33 / ..."): the check counts are the validation record; each sits on a row that names what it counts.
 - copy-length (87 words a screen against about 80): limits, intervals, sources and the evidence labels must be stated on the page next to the numbers they limit.
 - text-only on the replicated-and-extended section: it holds the required disclosures and the check counts.
